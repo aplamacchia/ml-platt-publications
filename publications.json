@@ -2048,13 +2048,11 @@
     "title": "Platt, Zhaoying Chen, Elizabeth M",
     "authors": [
       "Rosa Rugani",
-      "Michael L. Platt",
-      "Zhaoying Chen",
-      "Elizabeth M. Brannon"
+      "Michael L"
     ],
-    "authors_display": "Rosa Rugani, Michael L. Platt, Zhaoying Chen, Elizabeth M. Brannon",
+    "authors_display": "Rosa Rugani, Michael L",
     "journal": "Biology Letters",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2022,
     "published_date": "2022-02-01",
     "doi": "10.1098/rsbl.2021.0426",
@@ -2064,11 +2062,10 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "orcid"
     ],
-    "score": 350
+    "score": 120
   },
   {
     "title": "Social connections predict brain structure in a multidimensional free-ranging primate society",
@@ -2151,7 +2148,7 @@
     ],
     "authors_display": "Yaoguang Jiang, Sheng F, Belkaya N, Michael L. Platt",
     "journal": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2022,
     "published_date": "2022-08-01",
     "doi": "10.1098/rstb.2021.0133",
@@ -2161,13 +2158,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 390
+    "score": 151
   },
   {
     "title": "Limited microbiome differences in captive and semi-wild primate populations consuming similar diets",
@@ -2297,7 +2293,7 @@
     ],
     "authors_display": "Wei Song Ong, Seth Madlon-Kay, Michael L. Platt",
     "journal": "Nature Neuroscience",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2021,
     "published_date": "2021-01-01",
     "doi": "10.1038/s41593-020-00746-9",
@@ -2307,13 +2303,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 374
+    "score": 183
   },
   {
     "title": "Age and sex-associated variation in the multi-site microbiome of an entire social group of free-ranging rhesus macaques",
