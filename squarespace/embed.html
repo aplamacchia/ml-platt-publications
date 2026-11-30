@@ -1,11 +1,4 @@
-<!--
-Squarespace Code Block for Michael L. Platt publications.
-
-Before publishing:
-1. Replace YOUR_GITHUB_USERNAME.
-2. Replace YOUR_REPO_NAME.
-3. Make sure GitHub Pages is enabled for the repo.
--->
+<!-- Squarespace Code Block for the Platt Labs publication gallery on GitHub Pages. -->
 
 <section id="ml-platt-publications" aria-labelledby="ml-platt-publications-heading">
   <h2 id="ml-platt-publications-heading" class="pub-heading">Publications</h2>
@@ -128,8 +121,7 @@ Before publishing:
 
   const root = document.getElementById("ml-platt-publications");
 
-  // GitHub Pages URL. Replace these two placeholders.
-  const DATA_URL = "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/publications.json";
+  const DATA_URL = "https://aplamacchia.github.io/ml-platt-publications/publications.json";
 
   let allPublications = [];
 
@@ -160,7 +152,7 @@ Before publishing:
   function getYears(publications) {
     const years = publications
       .map((pub) => Number(pub.year))
-      .filter((year) => Number.isInteger(year))
+      .filter((year) => Number.isInteger(year) && year > 0)
       .sort((a, b) => b - a);
 
     return Array.from(new Set(years));
@@ -208,6 +200,7 @@ Before publishing:
         ${items.map((pub) => {
           const title = escapeHtml(pub.title || "Untitled");
           const authors = escapeHtml(getAuthors(pub));
+          const collaborator = escapeHtml(pub.collaborator || "");
           const journal = escapeHtml(pub.journal || "");
           const year = escapeHtml(pub.year || "");
           const doi = escapeHtml(pub.doi || "");
@@ -220,6 +213,7 @@ Before publishing:
               </h3>
 
               ${authors ? `<p class="pub-line"><span class="pub-label">Authors:</span> ${authors}</p>` : ""}
+              ${collaborator ? `<p class="pub-line"><span class="pub-label">Consortium credit:</span> ${collaborator}</p>` : ""}
               ${journal ? `<p class="pub-line"><span class="pub-label">Journal:</span> ${journal}</p>` : ""}
               ${year ? `<p class="pub-line"><span class="pub-label">Year:</span> ${year}</p>` : ""}
               ${doi ? `<p class="pub-line"><span class="pub-label">DOI:</span> ${doi}</p>` : ""}
@@ -254,6 +248,7 @@ Before publishing:
         pub.doi || "",
         pub.type || "",
         pub.authors_display || "",
+        pub.collaborator || "",
         Array.isArray(pub.authors) ? pub.authors.join(" ") : ""
       ].join(" ").toLowerCase();
 

@@ -36,6 +36,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Test publication discovery
+        run: python -m unittest discover -s tests -v
+
       - name: Generate publications.json
         timeout-minutes: 12
         env:

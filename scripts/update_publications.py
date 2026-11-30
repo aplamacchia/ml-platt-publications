@@ -16,8 +16,9 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import cache
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Collection, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import requests
 from bs4 import BeautifulSoup
@@ -47,13 +48,17 @@ SOURCE_PRIORITY = {
     "myncbi": 92,
     "orcid": 88,
     "crossref_doi": 84,
+    "crossref_pii": 84,
+    "crossref_group": 84,
     "manual": 82,
     "google_scholar_seed": 80,
     "crossref_name": 55,
 }
+TARGET_GROUPS = ("Cayo Biobank Research Unit", "Cayo Biobank")
+TARGET_GROUP_KEYS = {group.lower() for group in TARGET_GROUPS}
 AUTHOR_VARIANTS = [
     "Michael L. Platt", "Michael Louis Platt", "Michael Platt", "Michael L Platt",
-    "M L Platt", "M. L. Platt", "ML Platt", "Platt ML", "Platt M",
+    "M L Platt", "M. L. Platt", "ML Platt", "M. Platt", "Platt ML", "Platt M",
 ]
 CONTEXT_WORDS = {
     "amygdala", "attention", "behavior", "behaviour", "brain", "cayo", "cognition",
@@ -122,19 +127,26 @@ class Pub:
     source_priority: int = 0
     raw_citation: str = ""
     score: int = 0
+    target_credit: bool = False
+    pii: str = ""
+    collaborator: str = ""
 
     def key(self) -> str:
         if self.doi:
             return "doi:" + self.doi
         if self.pmid:
             return "pmid:" + self.pmid
+        if self.pii:
+            return "pii:" + pii_key(self.pii)
         return "title:" + norm_title(self.title)
 
     def merge(self, other: "Pub") -> "Pub":
+        # A better display byline can omit a group or a separately indexed collaborator.
+        self.target_credit = has_target_evidence(self) or has_target_evidence(other)
         self.sources |= other.sources
         self.source_priority = max(self.source_priority, other.source_priority)
         self.score = max(self.score, other.score)
-        for attr in ["title", "journal", "publisher", "published_date", "doi", "pmid", "pmcid", "url", "type", "abstract", "thumbnail_url", "raw_citation"]:
+        for attr in ["title", "journal", "publisher", "published_date", "doi", "pmid", "pmcid", "url", "type", "abstract", "thumbnail_url", "raw_citation", "pii", "collaborator"]:
             if not getattr(self, attr) and getattr(other, attr):
                 setattr(self, attr, getattr(other, attr))
         if other.title and len(other.title) > len(self.title) + 10:
@@ -151,9 +163,10 @@ class Pub:
         normalize_pub(self)
         url = self.url or (f"https://doi.org/{self.doi}" if self.doi else (f"https://pubmed.ncbi.nlm.nih.gov/{self.pmid}/" if self.pmid else ""))
         return {
-            "title": self.title or "Untitled",
+            "title": self.title or self.pii or "Untitled",
             "authors": self.authors,
             "authors_display": ", ".join(self.authors),
+            **({"collaborator": self.collaborator} if self.collaborator else {}),
             "journal": normalized_journal(self),
             "publisher": self.publisher,
             "year": self.year,
@@ -252,10 +265,10 @@ def titles_compatible(a: "Pub", b: "Pub") -> bool:
     overlap = len(a_words & b_words) / max(1, min(len(a_words), len(b_words)))
     return overlap >= 0.78
 
-def load_author_name_corrections() -> Dict[str, str]:
+@cache
+def load_author_name_corrections(path: Path = CONFIG_DIR / "author_aliases.json") -> Dict[str, str]:
     """Load built-in and optional config/author_aliases.json corrections."""
     corrections = dict(AUTHOR_NAME_CORRECTIONS)
-    path = CONFIG_DIR / "author_aliases.json"
     if path.exists():
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -271,7 +284,7 @@ def clean_author(value: Any) -> str:
     value = re.sub(r"\s*,\s*", ", ", value)
     value = re.sub(r"\s+", " ", value)
     key = norm_title(value)
-    return load_author_name_corrections().get(key, value)
+    return load_author_name_corrections(CONFIG_DIR / "author_aliases.json").get(key, value)
 
 def author_initials_from_tokens(tokens: Sequence[str]) -> str:
     """Return initials for a list of given/middle-name tokens.
@@ -539,6 +552,7 @@ def has_target_author_name(author: str) -> bool:
         r"^michael\s+l\s+platt$",
         r"^michael\s+louis\s+platt$",
         r"^m\s+l\s+platt$",
+        r"^m\s+platt$",
         r"^ml\s+platt$",
         r"^platt\s+m$",
         r"^platt\s+ml$",
@@ -659,8 +673,27 @@ def score_text(text: str) -> int:
     score -= sum(12 for w in LOW_CONTEXT_WORDS if w in low)
     return score
 
-def has_platt_author(authors: Sequence[str]) -> bool:
-    return any(has_target_author_name(author) for author in authors)
+def is_target_group(name: str) -> bool:
+    return norm_title(name).removeprefix("the ") in TARGET_GROUP_KEYS
+
+def has_target_byline(authors: Sequence[str]) -> bool:
+    return any(is_target_group(author) or has_target_author_name(author) for author in authors)
+
+def matches_indexed_person(family: str, given: str, orcid: str, affiliations: Iterable[str], *, trusted: bool = False) -> bool:
+    """Disambiguate personal names returned by a search of the entire index."""
+    if orcid:
+        return orcid.rstrip("/").rsplit("/", 1)[-1] == TARGET_ORCID
+    if norm_title(family) != "platt":
+        return False
+    given = norm_title(given)
+    if given in {"michael l", "michael louis"}:
+        return True
+    if given not in {"m", "m l", "ml", "michael"}:
+        return False
+    return trusted or any(
+        re.search(r"\b(university of pennsylvania|wharton school|duke university)\b", affiliation, re.I)
+        for affiliation in affiliations
+    )
 
 def make_session() -> requests.Session:
     s = requests.Session()
@@ -702,6 +735,7 @@ def read_manual(path: Path) -> List[Pub]:
             title=clean(item.get("title")), authors=uniq(authors), journal=clean(item.get("journal")),
             publisher=clean(item.get("publisher")), year=to_int(item.get("year")), published_date=clean(item.get("published_date")),
             doi=norm_doi(item.get("doi")), pmid=clean(item.get("pmid")), pmcid=clean(item.get("pmcid")),
+            pii=clean(item.get("pii")), collaborator=clean(item.get("collaborator")),
             url=clean(item.get("url")), type=clean(item.get("type")) or "manual", thumbnail_url=clean(item.get("thumbnail_url")),
             sources={"manual"}, source_priority=SOURCE_PRIORITY["manual"], score=SOURCE_PRIORITY["manual"]
         ))
@@ -729,7 +763,7 @@ def fetch_myncbi(s: requests.Session) -> List[Pub]:
 def parse_myncbi(markup: str) -> List[Pub]:
     soup = BeautifulSoup(markup, "html.parser")
     text = soup.get_text("\n", strip=True)
-    chunks = re.split(r"\n\s*select\s*\n", text, flags=re.I)
+    chunks = re.split(r"^\s*select\s*$", text, flags=re.I | re.M)
     pubs = []
     for chunk in chunks:
         chunk = clean(chunk)
@@ -748,7 +782,7 @@ def parse_myncbi(markup: str) -> List[Pub]:
 
 def looks_citation(text: str) -> bool:
     low = text.lower()
-    return ("platt" in low or "pubmed pmid" in low) and any(x in low for x in ["doi:", "pubmed pmid", "available from", "preprint", "journal", "nature", "science", "biorxiv", "ssrn"])
+    return ("platt" in low or "cayo biobank" in low or "pubmed pmid" in low) and any(x in low for x in ["doi:", "pubmed pmid", "available from", "preprint", "journal", "nature", "science", "biorxiv", "ssrn"])
 
 def parse_myncbi_chunk(text: str) -> Optional[Pub]:
     doi, pmid, pmcid = extract_doi(text), extract_pmid(text), extract_pmcid(text)
@@ -765,10 +799,17 @@ def parse_myncbi_chunk(text: str) -> Optional[Pub]:
         authors = parse_authors(parts[0])
         title = parts[1].split(". ", 1)[0].strip().rstrip(".")
     else:
-        sentences = re.split(r"(?<=[.!?])\s+", text)
-        if len(sentences) >= 2:
-            authors = parse_authors(sentences[0])
-            title = sentences[1].strip().rstrip(".")
+        for stop in re.finditer(r"[.!?]\s+", text):
+            byline, rest = text[:stop.start()], text[stop.end():]
+            last_name_part = byline.rsplit(",", 1)[-1].strip()
+            # The periods in "J. Smith, M. L. Platt" all precede the end of the byline.
+            if re.fullmatch(r"(?:[A-Za-z]\.\s*)*[A-Za-z]", last_name_part):
+                continue
+            if last_name_part.lower() == "michael l" and re.match(r"Platt\b", rest, re.I):
+                continue
+            authors = parse_authors(byline)
+            title = re.split(r"(?<=[.!?])\s+", rest, maxsplit=1)[0].rstrip(".")
+            break
     jm = re.search(r"\.\s*([^.;]{2,120}?)\.\s*(?:\d{4}|doi:|DOI:|PubMed PMID:)", text)
     if jm and "Platt" not in jm.group(1):
         journal = clean(jm.group(1))
@@ -829,34 +870,76 @@ def batches(values: Sequence[str], n: int) -> Iterable[Sequence[str]]:
     for i in range(0, len(values), n):
         yield values[i:i+n]
 
-def fetch_pubmed(s: requests.Session, pmids: Sequence[str], myncbi_pmids: Set[str]) -> List[Pub]:
-    pmids = sorted({p for p in pmids if str(p).isdigit()})
+def pubmed_request(s: requests.Session, endpoint: str, **params: str) -> requests.Response:
+    params.update(db="pubmed", tool="platt-labs-publications-bot")
+    if NCBI_EMAIL:
+        params["email"] = NCBI_EMAIL
+    if NCBI_API_KEY:
+        params["api_key"] = NCBI_API_KEY
+    r = s.get(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/{endpoint}.fcgi",
+              params=params, timeout=REQUEST_TIMEOUT, headers={"Accept": f"application/{params['retmode']}"})
+    r.raise_for_status()
+    time.sleep(0.12 if NCBI_API_KEY else 0.35)
+    return r
+
+def pii_key(pii: str) -> str:
+    # Elsevier deposits the same publisher item identifier with and without punctuation.
+    return re.sub(r"[-()]", "", pii).upper()
+
+def search_pubmed(s: requests.Session, curated_piis: Collection[str]) -> Set[str]:
+    terms = [f'"{group}"[cn]' for group in TARGET_GROUPS]
+    terms.extend([
+        f'"{TARGET_ORCID}"[auid]', '"Platt ML"[au]', '"Platt ML"[ir]',
+        '(("Platt M"[au] OR "Platt M"[ir]) AND (Pennsylvania[ad] OR Wharton[ad] OR Duke[ad]))',
+    ])
+    for pii in sorted(curated_piis):
+        terms.extend(f'"{value}"[aid]' for value in dict.fromkeys((pii, pii_key(pii))))
+    term = " OR ".join(terms)
+    pmids: Set[str] = set()
+    start = 0
+    while True:
+        response = pubmed_request(s, "esearch", term=term, retmode="json", retstart=str(start), retmax="500")
+        result = response.json()["esearchresult"]
+        page = result["idlist"]
+        pmids.update(page)
+        start += len(page)
+        if start >= int(result["count"]):
+            break
+        if not page or start >= 10000:
+            raise RuntimeError("PubMed could not return the complete author search result.")
+    log(f"  PubMed author, collaborator and article ID search: {len(pmids)} PMIDs")
+    return pmids
+
+def fetch_pubmed(s: requests.Session, known_pmids: Collection[str], myncbi_pmids: Set[str],
+                 discovered: Collection[str] = (), curated_piis: Collection[str] = ()) -> List[Pub]:
+    pmids = sorted(p for p in set(known_pmids).union(discovered) if str(p).isdigit())
     if not pmids:
         return []
     log(f"Fetching PubMed XML for {len(pmids)} PMIDs...")
     pubs = []
     for batch in batches(pmids, 150):
-        params = {"db":"pubmed", "id": ",".join(batch), "retmode":"xml", "tool":"platt-labs-publications-bot"}
-        if NCBI_EMAIL:
-            params["email"] = NCBI_EMAIL
-        if NCBI_API_KEY:
-            params["api_key"] = NCBI_API_KEY
-        r = s.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi", params=params, timeout=REQUEST_TIMEOUT, headers={"Accept":"application/xml"})
-        r.raise_for_status()
-        for pub in parse_pubmed(r.text):
+        r = pubmed_request(s, "efetch", id=",".join(batch), retmode="xml")
+        for pub in parse_pubmed(r.text, known_pmids, curated_piis):
             if pub.pmid in myncbi_pmids:
                 pub.sources.add("myncbi_pubmed")
                 pub.source_priority = max(pub.source_priority, SOURCE_PRIORITY["myncbi_pubmed"])
             pubs.append(pub)
-        time.sleep(0.35 if not NCBI_API_KEY else 0.12)
     log(f"  PubMed: {len(pubs)} candidates")
     return pubs
 
-def parse_pubmed(xml_text: str) -> List[Pub]:
+def pubmed_person_matches(person: ET.Element, trusted: bool) -> bool:
+    orcid = text_xml(person.find("./Identifier[@Source='ORCID']"))
+    affiliations = (text_xml(a) for a in person.findall("./AffiliationInfo/Affiliation"))
+    return matches_indexed_person(text_xml(person.find("LastName")),
+                                  text_xml(person.find("ForeName")) or text_xml(person.find("Initials")),
+                                  orcid, affiliations, trusted=trusted)
+
+def parse_pubmed(xml_text: str, known_pmids: Optional[Collection[str]] = None, curated_piis: Collection[str] = ()) -> List[Pub]:
     root = ET.fromstring(xml_text)
     pubs = []
+    allow = read_doi_file(CONFIG_DIR / "doi_allowlist.txt")
     for pma in root.findall(".//PubmedArticle"):
-        article = pma.find(".//Article")
+        article = pma.find("./MedlineCitation/Article")
         med = pma.find("MedlineCitation")
         if article is None or med is None:
             continue
@@ -864,8 +947,11 @@ def parse_pubmed(xml_text: str) -> List[Pub]:
         title = text_xml(article.find("ArticleTitle"))
         journal = text_xml(article.find("./Journal/Title")) or text_xml(article.find("./Journal/ISOAbbreviation"))
         year, date = parse_pubmed_date(article)
+        sources = {"pubmed"}
+        trusted = known_pmids is None or pmid in known_pmids
+        byline = article.findall("./AuthorList/Author")
         authors = []
-        for au in article.findall(".//AuthorList/Author"):
+        for au in byline:
             coll = text_xml(au.find("CollectiveName"))
             last, fore, initials = text_xml(au.find("LastName")), text_xml(au.find("ForeName")), text_xml(au.find("Initials"))
             if coll:
@@ -874,16 +960,26 @@ def parse_pubmed(xml_text: str) -> List[Pub]:
                 authors.append(f"{fore} {last}")
             elif last and initials:
                 authors.append(f"{initials} {last}")
-        doi = pmcid = ""
-        for aid in pma.findall(".//PubmedData/ArticleIdList/ArticleId"):
-            typ, val = aid.attrib.get("IdType", "").lower(), text_xml(aid)
-            if typ == "doi":
-                doi = norm_doi(val)
-            elif typ in {"pmc", "pmcid"}:
-                pmcid = val
+        group_credit = any(is_target_group(name) for name in authors)
+        personal_credit = any(pubmed_person_matches(au, trusted) for au in byline)
+        if any(pubmed_person_matches(inv, trusted) for inv in med.findall("./InvestigatorList/Investigator")):
+            sources.add("pubmed_collaborator")
+        target_credit = group_credit or personal_credit or "pubmed_collaborator" in sources
+        ids = {aid.get("IdType", "").lower(): text_xml(aid) for aid in pma.findall("./PubmedData/ArticleIdList/ArticleId")}
+        doi = norm_doi(ids.get("doi") or text_xml(article.find("./ELocationID[@EIdType='doi']")))
+        pmcid = ids.get("pmc") or ids.get("pmcid", "")
+        pii = pii_key(ids.get("pii") or text_xml(article.find("./ELocationID[@EIdType='pii']")))
+        if not (trusted or target_credit or pii in curated_piis or doi in allow):
+            continue
         abstract = clean(" ".join(text_xml(x) for x in article.findall(".//Abstract/AbstractText")))
         url = f"https://doi.org/{doi}" if doi else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
-        pubs.append(Pub(title=title, authors=uniq(authors), journal=journal, year=year, published_date=date, doi=doi, pmid=pmid, pmcid=pmcid, url=url, type="journal-article", abstract=abstract, sources={"pubmed"}, source_priority=SOURCE_PRIORITY["pubmed"], score=SOURCE_PRIORITY["pubmed"] + score_text(" ".join([title, journal, abstract]))))
+        pubs.append(Pub(
+            title=title, authors=uniq(authors), journal=journal, year=year, published_date=date,
+            doi=doi, pmid=pmid, pmcid=pmcid, pii=pii, url=url, type="journal-article", abstract=abstract,
+            sources=sources, source_priority=SOURCE_PRIORITY["pubmed"], target_credit=target_credit,
+            collaborator=TARGET_AUTHOR if "pubmed_collaborator" in sources else "",
+            score=SOURCE_PRIORITY["pubmed"] + score_text(" ".join([title, journal, abstract])),
+        ))
     return pubs
 
 def parse_pubmed_date(article: ET.Element) -> Tuple[Optional[int], str]:
@@ -919,32 +1015,68 @@ def fetch_crossref_dois(s: requests.Session, dois: Sequence[str]) -> List[Pub]:
     log(f"  Crossref DOI: {len(pubs)} candidates")
     return pubs
 
-def fetch_crossref_names(s: requests.Session) -> List[Pub]:
-    log("Fetching Crossref name-search fallback...")
+def fetch_curated_piis(s: requests.Session, missing_piis: Collection[str]) -> List[Pub]:
+    """Resolve a curated publisher ID when the article is absent from the PubMed search."""
     pubs = []
-    for variant in AUTHOR_VARIANTS:
+    for pii in sorted(missing_piis):
+        params = {"filter": f"alternative-id:{pii}"}
+        if CROSSREF_MAILTO:
+            params["mailto"] = CROSSREF_MAILTO
+        r = s.get("https://api.crossref.org/works", params=params, timeout=REQUEST_TIMEOUT)
+        r.raise_for_status()
+        items = r.json()["message"]["items"]
+        matches = [item for item in items if pii in {pii_key(value) for value in item.get("alternative-id", [])}]
+        if len(matches) == 1:
+            pub = parse_crossref(matches[0], "crossref_pii")
+            if pub and pub.title and pub.doi:
+                pub.pii = pii
+                pubs.append(pub)
+                continue
+        warn(f"No unique, complete metadata for {pii}. Keeping the curated publisher citation.")
+    return pubs
+
+def crossref_author_name(author: Dict[str, Any]) -> str:
+    personal = clean(f"{author.get('given') or ''} {author.get('family') or ''}")
+    return personal or clean(author.get("name") or author.get("literal"))
+
+def fetch_crossref_names(s: requests.Session) -> List[Pub]:
+    log("Searching Crossref for credited authors...")
+    pubs = []
+    variants = ["Cayo Biobank"]
+    if ENABLE_CROSSREF_NAME_FALLBACK:
+        variants.extend(AUTHOR_VARIANTS)
+    for variant in variants:
+        group_search = variant in TARGET_GROUPS
         cursor = "*"
         for _ in range(MAX_CROSSREF_NAME_PAGES):
-            params = {"query.author": variant, "rows": CROSSREF_ROWS, "cursor": cursor, "sort":"published", "order":"desc"}
+            # Relevance surfaces the group ahead of incidental matches for "Biobank".
+            params = {"query.author": variant, "rows": CROSSREF_ROWS, "cursor": cursor}
+            if not group_search:
+                params.update(sort="published", order="desc")
             if CROSSREF_MAILTO:
                 params["mailto"] = CROSSREF_MAILTO
             try:
                 r = s.get("https://api.crossref.org/works", params=params, headers={"Accept":"application/json"}, timeout=REQUEST_TIMEOUT)
                 r.raise_for_status()
             except requests.RequestException as e:
+                if group_search:
+                    # A partial group search could drop previously published group-only records.
+                    raise
                 warn(f"Crossref name search failed for {variant}: {e}")
                 break
             msg = r.json().get("message", {})
             for item in msg.get("items", []) or []:
-                pub = parse_crossref(item, "crossref_name")
-                if pub and has_platt_author(pub.authors) and pub.score >= MIN_NAME_SEARCH_SCORE:
+                if group_search and not any(is_target_group(crossref_author_name(a)) for a in item.get("author") or []):
+                    continue
+                pub = parse_crossref(item, "crossref_group" if group_search else "crossref_name")
+                if pub and (group_search or (pub.target_credit and pub.score >= MIN_NAME_SEARCH_SCORE)):
                     pubs.append(pub)
             nxt = msg.get("next-cursor")
             if not nxt or nxt == cursor:
                 break
             cursor = nxt
             time.sleep(0.15)
-    log(f"  Crossref name fallback: {len(pubs)} candidates kept")
+    log(f"  Crossref author search: {len(pubs)} candidates kept")
     return pubs
 
 def parse_crossref(item: Dict[str, Any], source: str) -> Optional[Pub]:
@@ -952,21 +1084,25 @@ def parse_crossref(item: Dict[str, Any], source: str) -> Optional[Pub]:
     if not title and not doi:
         return None
     authors = []
+    target_credit = False
     for a in item.get("author", []) or []:
-        given, family, literal = clean(a.get("given", "")), clean(a.get("family", "")), clean(a.get("literal", ""))
-        full = clean(f"{given} {family}") if given or family else literal
+        full = crossref_author_name(a)
         if full:
             authors.append(full)
+        affiliations = (clean(aff.get("name")) for aff in a.get("affiliation", []) or [])
+        target_credit = target_credit or is_target_group(full) or matches_indexed_person(
+            clean(a.get("family")), clean(a.get("given")), clean(a.get("ORCID")), affiliations
+        )
     year, date = crossref_date(item)
     journal = clean(first(item.get("container-title")))
     publisher = clean(item.get("publisher", ""))
     abstract = clean(re.sub(r"<[^>]+>", " ", str(item.get("abstract", ""))))
     score = SOURCE_PRIORITY[source] + score_text(" ".join([title, journal, publisher, abstract, " ".join(authors)]))
-    if has_platt_author(authors):
+    if has_target_byline(authors):
         score += 80
     if any(TARGET_ORCID in str(a.get("ORCID", "")) for a in item.get("author", []) or []):
         score += 150
-    return Pub(title=title, authors=uniq(authors), journal=journal, publisher=publisher, year=year, published_date=date, doi=doi, url=f"https://doi.org/{doi}" if doi else clean(item.get("URL", "")), type=clean(item.get("type", "")), abstract=abstract, sources={source}, source_priority=SOURCE_PRIORITY[source], score=score)
+    return Pub(title=title, authors=uniq(authors), journal=journal, publisher=publisher, year=year, published_date=date, doi=doi, url=f"https://doi.org/{doi}" if doi else clean(item.get("URL", "")), type=clean(item.get("type", "")), abstract=abstract, sources={source}, source_priority=SOURCE_PRIORITY[source], score=score, target_credit=target_credit)
 
 def crossref_date(item: Dict[str, Any]) -> Tuple[Optional[int], str]:
     for k in ["published-print", "published-online", "published", "issued", "created"]:
@@ -1042,7 +1178,7 @@ def merge_all(pubs: Sequence[Pub]) -> Dict[str, Pub]:
     # Pass 1: merge by canonical identifiers.
     # DOI wins first, then PMID, then exact normalized title.
     for pub in pubs:
-        if not (pub.title or pub.doi or pub.pmid):
+        if not (pub.title or pub.doi or pub.pmid or pub.pii):
             continue
         key = pub.key()
         merged[key] = merged[key].merge(pub) if key in merged else pub
@@ -1078,7 +1214,7 @@ def merge_all(pubs: Sequence[Pub]) -> Dict[str, Pub]:
     return merged
 
 def has_target_evidence(pub: Pub) -> bool:
-    if has_platt_author(pub.authors):
+    if pub.target_credit or has_target_byline(pub.authors) or has_target_author_name(pub.collaborator):
         return True
     if "orcid" in pub.sources:
         # ORCID works come from Michael L. Platt's own ORCID record. Some ORCID
@@ -1106,13 +1242,12 @@ def filter_pubs(merged: Dict[str, Pub]) -> List[Pub]:
             out.append(pub); continue
 
         # Critical quality gate: MyNCBI is a lab bibliography, not a guaranteed
-        # target-author list. Crossref name search also catches Jonathan/Frances
-        # Platt. Keep a record only when Michael L. Platt is actually an author
-        # or it came directly from the target ORCID record.
+        # target-author list. Require credited authorship, collaboration, or the
+        # target ORCID record after honoring explicit curator decisions above.
         if not has_target_evidence(pub):
             continue
 
-        if "crossref_name" in pub.sources and not ({"myncbi", "myncbi_pubmed", "pubmed", "orcid", "crossref_doi"} & pub.sources):
+        if pub.sources == {"crossref_name"}:
             if score_text(" ".join([pub.title, pub.journal, pub.abstract, " ".join(pub.authors)])) < 25:
                 continue
         out.append(pub)
@@ -1130,13 +1265,23 @@ def main() -> int:
         warn("CROSSREF_MAILTO is not set. Add it as a GitHub Actions secret.")
     s = make_session()
     all_pubs: List[Pub] = []
-    all_pubs.extend(read_manual(CONFIG_DIR / "manual_publications.json"))
+    manual = read_manual(CONFIG_DIR / "manual_publications.json")
+    all_pubs.extend(manual)
     all_pubs.extend(google_scholar_seed())
     myncbi = fetch_myncbi(s)
     all_pubs.extend(myncbi)
     all_pubs.extend(fetch_orcid(s))
     myncbi_pmids = {p.pmid for p in myncbi if p.pmid}
-    all_pubs.extend(fetch_pubmed(s, [p.pmid for p in all_pubs if p.pmid], myncbi_pmids))
+    known_pmids = {p.pmid for p in all_pubs if p.pmid}
+    curated = {pii_key(p.pii): p for p in manual if p.pii}
+    discovered = search_pubmed(s, [p.pii for p in curated.values()])
+    indexed = fetch_pubmed(s, known_pmids, myncbi_pmids, discovered, curated.keys())
+    missing_piis = curated.keys() - {p.pii for p in indexed}
+    for pub in indexed + fetch_curated_piis(s, missing_piis):
+        if pub.pii in curated:
+            curated[pub.pii].merge(pub)
+        else:
+            all_pubs.append(pub)
 
     if ENABLE_CROSSREF_DOI_ENRICHMENT:
         crossref_dois = select_crossref_dois_for_lookup(all_pubs)
@@ -1145,10 +1290,7 @@ def main() -> int:
     else:
         log("Skipping Crossref DOI enrichment by configuration.")
 
-    if ENABLE_CROSSREF_NAME_FALLBACK:
-        all_pubs.extend(fetch_crossref_names(s))
-    else:
-        log("Skipping broad Crossref name-search fallback by default. Use Google Scholar DOI seeds for missing items.")
+    all_pubs.extend(fetch_crossref_names(s))
 
     all_pubs = [normalize_pub(pub) for pub in all_pubs]
     merged = merge_all(all_pubs)

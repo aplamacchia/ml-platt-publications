@@ -12,15 +12,21 @@ The updater combines:
 2. ORCID
    `https://orcid.org/0000-0003-3912-8821`
 
-3. PubMed E-utilities enrichment for PMIDs found in MyNCBI
+3. PubMed searches for Michael L. Platt as an author or indexed collaborator and for the Cayo Biobank Research Unit as a group author. These results and the PMIDs from the lab bibliography are fetched together.
 
-4. Crossref DOI enrichment for DOIs found in MyNCBI, ORCID, PubMed, and manual seed files
+4. Crossref DOI enrichment and an author search for Cayo Biobank. The group search runs on every update, including when the broad Crossref personal-name fallback is disabled.
 
 5. Optional Google Scholar/manual reconciliation files:
    - `config/google_scholar_dois.txt`
    - `config/manual_publications.json`
 
 Google Scholar is not scraped automatically because it has no stable official public API for this use case and automated requests often hit CAPTCHA/anti-bot responses. Use the seed files when Scholar reveals a missing item.
+
+## Group and collaborator credit
+
+The gallery includes bylines crediting `Cayo Biobank Research Unit` or `Cayo Biobank`. For newly discovered personal-name matches, the updater checks the contributor's ORCID, full name, or their own Penn, Wharton, or Duke affiliation for shortened names such as `M. Platt`. The lab bibliography can supply abbreviated bylines directly. Credit comes from author and collaborator fields.
+
+PubMed collaborators are searchable in the gallery under **Consortium credit**. The authors field keeps the published byline. For a contributor named only inside the paper, add a verified citation to `config/manual_publications.json`. The Cell entry shows how to record a publisher item identifier (`pii`), publisher URL, and `collaborator`. The updater resolves the exact identifier against PubMed or Crossref. Until matching metadata is available, the gallery links to the paper using its publisher identifier.
 
 ## GitHub secret
 

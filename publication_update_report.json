@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:45:52.109477+00:00",
+  "generated_at": "2026-11-30T18:29:34.678611+00:00",
   "target_author": "Michael L. Platt",
   "target_orcid": "0000-0003-3912-8821",
   "source_urls": {
@@ -8,23 +8,31 @@
     "google_scholar": "https://scholar.google.com/citations?user=U9Hu2rcAAAAJ&hl=en"
   },
   "counts": {
-    "candidates": 891,
-    "merged": 267,
-    "published": 224
+    "candidates": 228,
+    "merged": 228,
+    "published": 228
   },
   "source_counts": {
-    "crossref_doi": 41,
+    "crossref_doi": 44,
     "google_scholar_seed": 1,
-    "myncbi": 215,
-    "myncbi_pubmed": 205,
+    "manual": 1,
+    "myncbi": 218,
+    "myncbi_pubmed": 208,
     "orcid": 35,
-    "pubmed": 205
+    "pubmed": 208
   },
   "author_strategy": "single_best_source_list_with_fragment_pruning",
-  "performance_strategy": {
-    "crossref_doi_enrichment": true,
-    "crossref_name_fallback": false,
-    "max_crossref_doi_lookups": 80,
-    "request_timeout_seconds": 12
+  "catalog_backfill": {
+    "base_catalog_commit": "1738c647695d343ec943c130bfed28c87835a65b",
+    "last_live_refresh": "2026-11-29T15:45:52.109477+00:00",
+    "archived_catalog_commit": "74eda4bd494eee3290eec14efcb1656652958a4a",
+    "restored_pmids": [
+      "39829684",
+      "35571460",
+      "35790204"
+    ],
+    "curated_publisher_ids": [
+      "S0092-8674(26)01281-X"
+    ]
   }
 }

@@ -472,6 +472,38 @@
     "score": 136
   },
   {
+    "title": "Associations between social behaviour and proinflammatory immune activation are modulated by age in a free-ranging primate population",
+    "authors": [
+      "Eve B Cooper",
+      "Connor Whalen",
+      "Nina Beeby",
+      "Josué E Negron-Del Valle",
+      "Daniel Phillips",
+      "Cayo Biobank Research Unit",
+      "Noah Snyder-Mackler",
+      "Lauren J N Brent",
+      "James P Higham"
+    ],
+    "authors_display": "Eve B Cooper, Connor Whalen, Nina Beeby, Josué E Negron-Del Valle, Daniel Phillips, Cayo Biobank Research Unit, Noah Snyder-Mackler, Lauren J N Brent, James P Higham",
+    "journal": "Animal behaviour",
+    "publisher": "Elsevier BV",
+    "year": 2025,
+    "published_date": "2025-01-01",
+    "doi": "10.1016/j.anbehav.2024.10.035",
+    "pmid": "39829684",
+    "pmcid": "PMC11741183",
+    "url": "https://doi.org/10.1016/j.anbehav.2024.10.035",
+    "type": "research-article",
+    "thumbnail_url": "",
+    "sources": [
+      "crossref_doi",
+      "myncbi",
+      "myncbi_pubmed",
+      "pubmed"
+    ],
+    "score": 135
+  },
+  {
     "title": "Estimating realized relatedness in free-ranging macaques by inferring identity-by-descent segments",
     "authors": [
       "Annika Freudiger",
@@ -2045,6 +2077,41 @@
     "score": 128
   },
   {
+    "title": "The ontogeny of sexual dimorphism in free-ranging rhesus macaques",
+    "authors": [
+      "Cassandra M Turcotte",
+      "Eva H J Mann",
+      "Michala K Stock",
+      "Catalina I Villamil",
+      "Michael J Montague",
+      "Edwin Dickinson",
+      "Cayo Biobank Research Unit",
+      "Samuel Bauman Surratt",
+      "Melween Martinez",
+      "Scott A Williams",
+      "Susan C Antón",
+      "James P Higham"
+    ],
+    "authors_display": "Cassandra M Turcotte, Eva H J Mann, Michala K Stock, Catalina I Villamil, Michael J Montague, Edwin Dickinson, Cayo Biobank Research Unit, Samuel Bauman Surratt, Melween Martinez, Scott A Williams, Susan C Antón, James P Higham",
+    "journal": "American journal of biological anthropology",
+    "publisher": "Wiley",
+    "year": 2022,
+    "published_date": "2022-02-01",
+    "doi": "10.1002/ajpa.24442",
+    "pmid": "35571460",
+    "pmcid": "PMC9094693",
+    "url": "https://doi.org/10.1002/ajpa.24442",
+    "type": "research-article",
+    "thumbnail_url": "",
+    "sources": [
+      "crossref_doi",
+      "myncbi",
+      "myncbi_pubmed",
+      "pubmed"
+    ],
+    "score": 135
+  },
+  {
     "title": "Platt, Zhaoying Chen, Elizabeth M",
     "authors": [
       "Rosa Rugani",
@@ -2164,6 +2231,41 @@
       "pubmed"
     ],
     "score": 151
+  },
+  {
+    "title": "Variation and heritability of retinal cone ratios in a free-ranging population of rhesus macaques",
+    "authors": [
+      "Rachel A Munds",
+      "Eve B Cooper",
+      "Mareike C Janiak",
+      "Linh Gia Lam",
+      "Alex R DeCasien",
+      "Samuel Bauman Surratt",
+      "Michael J Montague",
+      "Melween I Martinez",
+      "Cayo Biobank Research Unit",
+      "Shoji Kawamura",
+      "James P Higham",
+      "Amanda D Melin"
+    ],
+    "authors_display": "Rachel A Munds, Eve B Cooper, Mareike C Janiak, Linh Gia Lam, Alex R DeCasien, Samuel Bauman Surratt, Michael J Montague, Melween I Martinez, Cayo Biobank Research Unit, Shoji Kawamura, James P Higham, Amanda D Melin",
+    "journal": "Evolution; international journal of organic evolution",
+    "publisher": "Oxford University Press (OUP)",
+    "year": 2022,
+    "published_date": "2022-08-01",
+    "doi": "10.1111/evo.14552",
+    "pmid": "35790204",
+    "pmcid": "PMC9544366",
+    "url": "https://doi.org/10.1111/evo.14552",
+    "type": "research-article",
+    "thumbnail_url": "",
+    "sources": [
+      "crossref_doi",
+      "myncbi",
+      "myncbi_pubmed",
+      "pubmed"
+    ],
+    "score": 111
   },
   {
     "title": "Limited microbiome differences in captive and semi-wild primate populations consuming similar diets",
@@ -6541,5 +6643,25 @@
       "pubmed"
     ],
     "score": 135
+  },
+  {
+    "title": "S0092-8674(26)01281-X",
+    "authors": [],
+    "authors_display": "",
+    "collaborator": "Michael L. Platt",
+    "journal": "Cell",
+    "publisher": "",
+    "year": null,
+    "published_date": "",
+    "doi": "",
+    "pmid": "",
+    "pmcid": "",
+    "url": "https://www.cell.com/cell/abstract/S0092-8674(26)01281-X",
+    "type": "research-article",
+    "thumbnail_url": "",
+    "sources": [
+      "manual"
+    ],
+    "score": 82
   }
 ]
