@@ -15,6 +15,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from functools import cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -1005,6 +1006,26 @@ def parse_pubmed_date(article: ET.Element) -> Tuple[Optional[int], str]:
         return y, date_string(y, text_xml(pd.find("Month")), text_xml(pd.find("Day")))
     return None, ""
 
+def crossref_get(s: requests.Session, path: str, params: Dict[str, str]) -> requests.Response:
+    for delay in (2, 4, None):
+        time.sleep(0.5)
+        response = s.get(f"https://api.crossref.org{path}", params=params,
+                         headers={"Accept": "application/json"}, timeout=REQUEST_TIMEOUT)
+        if response.status_code != 429 or delay is None:
+            return response
+        retry_after = response.headers.get("Retry-After", "")
+        if retry_after.isdigit():
+            delay = max(delay, int(retry_after))
+        elif retry_after:
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                delay = max(delay, (retry_at - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError):
+                pass
+        if delay > 20:
+            return response
+        time.sleep(delay)
+
 def fetch_crossref_dois(s: requests.Session, dois: Sequence[str]) -> List[Pub]:
     dois = sorted({norm_doi(d) for d in dois if norm_doi(d)})
     if not dois:
@@ -1014,7 +1035,10 @@ def fetch_crossref_dois(s: requests.Session, dois: Sequence[str]) -> List[Pub]:
     for doi in dois:
         try:
             params = {"mailto": CROSSREF_MAILTO} if CROSSREF_MAILTO else {}
-            r = s.get(f"https://api.crossref.org/works/{doi}", params=params, headers={"Accept":"application/json"}, timeout=REQUEST_TIMEOUT)
+            r = crossref_get(s, f"/works/{doi}", params)
+            if r.status_code == 429:
+                warn("Crossref still rate-limited after backoff. Skipping remaining DOI enrichment.")
+                break
             if r.status_code == 404:
                 continue
             r.raise_for_status()
@@ -1023,7 +1047,6 @@ def fetch_crossref_dois(s: requests.Session, dois: Sequence[str]) -> List[Pub]:
                 pubs.append(pub)
         except requests.RequestException as e:
             warn(f"Crossref DOI lookup failed for {doi}: {e}")
-        time.sleep(0.08)
     log(f"  Crossref DOI: {len(pubs)} candidates")
     return pubs
 
@@ -1034,7 +1057,7 @@ def fetch_curated_piis(s: requests.Session, missing_piis: Collection[str]) -> Li
         params = {"filter": f"alternative-id:{pii}"}
         if CROSSREF_MAILTO:
             params["mailto"] = CROSSREF_MAILTO
-        r = s.get("https://api.crossref.org/works", params=params, timeout=REQUEST_TIMEOUT)
+        r = crossref_get(s, "/works", params)
         r.raise_for_status()
         items = r.json()["message"]["items"]
         matches = [item for item in items if pii in {pii_key(value) for value in item.get("alternative-id", [])}]
@@ -1051,9 +1074,24 @@ def crossref_author_name(author: Dict[str, Any]) -> str:
     personal = clean(f"{author.get('given') or ''} {author.get('family') or ''}")
     return personal or clean(author.get("name") or author.get("literal"))
 
-def fetch_crossref_names(s: requests.Session) -> List[Pub]:
+def previous_cayo_publications() -> List[Pub]:
+    if not OUTPUT_FILE.exists():
+        return []
+    fields = Pub.__dataclass_fields__.keys()
+    pubs = []
+    for row in json.loads(OUTPUT_FILE.read_text(encoding="utf-8")):
+        sources = set(row.get("sources", []))
+        if "crossref_group" in sources or any(is_target_group(a) for a in row.get("authors", [])):
+            data = {key: row[key] for key in fields & row.keys()}
+            data.update(sources=sources, target_credit=True,
+                        source_priority=max((SOURCE_PRIORITY.get(src, 0) for src in sources), default=0))
+            pubs.append(Pub(**data))
+    return pubs
+
+def fetch_crossref_names(s: requests.Session) -> Tuple[List[Pub], str]:
     log("Searching Crossref for credited authors...")
     pubs = []
+    group_status = "live"
     variants = ["Cayo Biobank"]
     if ENABLE_CROSSREF_NAME_FALLBACK:
         variants.extend(AUTHOR_VARIANTS)
@@ -1068,13 +1106,16 @@ def fetch_crossref_names(s: requests.Session) -> List[Pub]:
             if CROSSREF_MAILTO:
                 params["mailto"] = CROSSREF_MAILTO
             try:
-                r = s.get("https://api.crossref.org/works", params=params, headers={"Accept":"application/json"}, timeout=REQUEST_TIMEOUT)
+                r = crossref_get(s, "/works", params)
                 r.raise_for_status()
             except requests.RequestException as e:
                 if group_search:
-                    # A partial group search could drop previously published group-only records.
-                    raise
-                warn(f"Crossref name search failed for {variant}: {e}")
+                    prior = previous_cayo_publications()
+                    pubs.extend(prior)
+                    group_status = "cached" if prior else "unavailable"
+                    warn(f"Crossref Cayo Biobank search failed ({type(e).__name__}). Retained {len(prior)} previous candidates.")
+                    return pubs, group_status
+                warn(f"Crossref name search failed for {variant}: {type(e).__name__}")
                 break
             msg = r.json().get("message", {})
             for item in msg.get("items", []) or []:
@@ -1087,9 +1128,8 @@ def fetch_crossref_names(s: requests.Session) -> List[Pub]:
             if not nxt or nxt == cursor:
                 break
             cursor = nxt
-            time.sleep(0.15)
     log(f"  Crossref author search: {len(pubs)} candidates kept")
-    return pubs
+    return pubs, group_status
 
 def parse_crossref(item: Dict[str, Any], source: str) -> Optional[Pub]:
     doi, title = norm_doi(item.get("DOI", "")), clean(first(item.get("title")))
@@ -1384,14 +1424,18 @@ def main() -> int:
         else:
             all_pubs.append(pub)
 
-    if ENABLE_CROSSREF_DOI_ENRICHMENT:
+    # Run group discovery before the larger batch of DOI lookups.
+    crossref_names, crossref_group_status = fetch_crossref_names(s)
+    if ENABLE_CROSSREF_DOI_ENRICHMENT and crossref_group_status == "live":
         crossref_dois = select_crossref_dois_for_lookup(all_pubs)
         log(f"Selected {len(crossref_dois)} DOIs for Crossref enrichment.")
         all_pubs.extend(fetch_crossref_dois(s, crossref_dois))
-    else:
+    elif not ENABLE_CROSSREF_DOI_ENRICHMENT:
         log("Skipping Crossref DOI enrichment by configuration.")
+    else:
+        log("Skipping Crossref DOI enrichment after the group search failed.")
 
-    all_pubs.extend(fetch_crossref_names(s))
+    all_pubs.extend(crossref_names)
     scholar, scholar_status = google_scholar_profile(s)
     all_pubs.extend(scholar)
 
@@ -1406,6 +1450,7 @@ def main() -> int:
         "target_author": TARGET_AUTHOR,
         "target_orcid": TARGET_ORCID,
         "google_scholar_profile": {"status": scholar_status, "records": len(scholar)},
+        "crossref_cayo_biobank": {"status": crossref_group_status},
         "source_urls": {"orcid": f"https://orcid.org/{TARGET_ORCID}", "myncbi": MYNCBI_PUBLIC_URL, "google_scholar": GOOGLE_SCHOLAR_PROFILE_URL},
         "counts": {"candidates": len(all_pubs), "merged": len(merged), "published": len(out)},
         "source_counts": source_counts(pubs),

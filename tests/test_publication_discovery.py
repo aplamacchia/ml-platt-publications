@@ -38,6 +38,37 @@ def person(given, affiliation=""):
 
 
 class PublicationDiscoveryTests(unittest.TestCase):
+    def test_crossref_rate_limit_preserves_cayo_and_reaches_scholar(self):
+        session = Mock()
+        limited = updater.requests.Response()
+        limited.status_code = 429
+        limited.headers["Retry-After"] = "3"
+        session.get.side_effect = [limited, limited, limited,
+                                   Mock(text=scholar_page("paper", "Profile discovery", "ML Platt"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output, report = root / "publications.json", root / "report.json"
+            output.write_text(json.dumps([
+                {"title": "Previous Cayo paper", "doi": "10.1000/cayo", "authors": ["Cayo Biobank Research Unit"]},
+                {"title": "Blocked Cayo paper", "doi": "10.1000/blocked", "sources": ["crossref_group"]},
+            ]))
+            (root / "doi_blocklist.txt").write_text("10.1000/blocked\n")
+            with patch.multiple(updater, CONFIG_DIR=root, OUTPUT_FILE=output, REPORT_FILE=report,
+                                ENABLE_CROSSREF_NAME_FALLBACK=False, ENABLE_CROSSREF_DOI_ENRICHMENT=False), \
+                 patch.object(updater, "make_session", return_value=session), \
+                 patch.object(updater, "fetch_myncbi", return_value=[]), \
+                 patch.object(updater, "fetch_orcid", return_value=[]), \
+                 patch.object(updater, "search_pubmed", return_value=set()), \
+                 patch.object(updater.time, "sleep") as sleep:
+                self.assertEqual(updater.main(), 0)
+            self.assertEqual(session.get.call_count, 4)
+            sleep.assert_any_call(3)
+            data = json.loads(report.read_text())
+            self.assertEqual(data["crossref_cayo_biobank"]["status"], "cached")
+            self.assertEqual(data["google_scholar_profile"]["status"], "live")
+            self.assertEqual({p["title"] for p in json.loads(output.read_text())},
+                             {"Previous Cayo paper", "Profile discovery"})
+
     def test_scheduled_path_discovers_and_filters_credits(self):
         group = "<Author><CollectiveName>The Cayo Biobank Research Unit</CollectiveName></Author>"
         consortium = "<Author><CollectiveName>Example Consortium</CollectiveName></Author>"
