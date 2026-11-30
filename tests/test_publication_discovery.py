@@ -10,6 +10,15 @@ from scripts import update_publications as updater
 CELL_PII = "S0092-8674(26)01281-X"
 
 
+def scholar_page(key, title, byline, more=False):
+    return f"""
+        <table><tbody id="gsc_a_b"><tr class="gsc_a_tr"><td class="gsc_a_t">
+          <a class="gsc_a_at" href="/citations?citation_for_view=U9Hu2rcAAAAJ:{key}">{title}</a>
+          <div class="gs_gray">{byline}</div><div class="gs_gray">Example Journal 3, 1–10</div>
+        </td><td class="gsc_a_y">2025</td></tr></tbody></table>
+        <button id="gsc_bpf_more" {'' if more else 'disabled'}>Show more</button>"""
+
+
 def article(pmid, byline, collaborators="", identifiers="", reference=""):
     return f"""
         <PubmedArticle>
@@ -57,6 +66,7 @@ class PublicationDiscoveryTests(unittest.TestCase):
             Mock(text=""), Mock(status_code=200, **{"json.return_value": {"group": []}}),
             Mock(**{"json.return_value": first_page}), Mock(**{"json.return_value": last_page}), Mock(text=xml),
             Mock(**{"json.return_value": {"message": {"items": crossref_items}}}),
+            Mock(text=scholar_page("paper", "Profile discovery", "ML Platt, J Doe")),
         ]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -73,8 +83,9 @@ class PublicationDiscoveryTests(unittest.TestCase):
             catalog = json.loads(output.read_text())
             rows = {p["pmid"]: p for p in catalog if p["pmid"]}
             self.assertEqual(json.loads(report.read_text())["counts"]["published"], len(catalog))
+            self.assertEqual(json.loads(report.read_text())["google_scholar_profile"], {"status": "live", "records": 1})
         self.assertEqual(set(rows), {"1", "2", "3", "4"})
-        self.assertEqual([p["doi"] for p in catalog if not p["pmid"]], ["10.1000/group"])
+        self.assertEqual({p["title"] for p in catalog if not p["pmid"]}, {"Crossref-only fixture", "Profile discovery"})
         self.assertEqual(rows["1"]["authors"], ["The Cayo Biobank Research Unit"])
         self.assertEqual(rows["2"]["authors"], ["Example Consortium"])
         self.assertIn("pubmed_collaborator", rows["2"]["sources"])
@@ -89,7 +100,34 @@ class PublicationDiscoveryTests(unittest.TestCase):
         for term in ('"Cayo Biobank Research Unit"[cn]', '"Platt M"[au]', '"Platt ML"[ir]', f'"{CELL_PII}"[aid]'):
             self.assertIn(term, search)
         self.assertEqual(session.get.call_args_list[3].kwargs["params"]["retstart"], "4")
-        self.assertEqual(session.get.call_args.kwargs["params"]["query.author"], "Cayo Biobank")
+        self.assertEqual(session.get.call_args_list[-2].kwargs["params"]["query.author"], "Cayo Biobank")
+
+    def test_scholar_pagination_merge_and_interrupted_refresh(self):
+        session = Mock()
+        first = scholar_page("one", "Social choice", "ML Platt, ...", more=True)
+        last = scholar_page("two", "Unrelated article", "Jonathan M. Platt")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater.time, "sleep"), \
+             patch.object(updater, "OUTPUT_FILE", Path(tmp) / "publications.json"):
+            session.get.side_effect = [Mock(text=first), Mock(text=last)]
+            rows, status = updater.google_scholar_profile(session)
+            self.assertEqual(status, "live")
+            self.assertEqual(session.get.call_args.kwargs["params"]["cstart"], 1)
+            self.assertTrue(rows[0].target_credit)
+            self.assertEqual(rows[0].authors, [])
+            existing = updater.Pub(title="Social choice", year=2025, journal="Journal", doi="10.1000/social",
+                                   authors=["Michael L. Platt", "Alex Lee"], sources={"pubmed"})
+            retained, = updater.filter_pubs(updater.merge_all([existing, *rows]))
+            self.assertEqual(retained.sources, {"pubmed", "google_scholar"})
+            self.assertEqual(retained.authors, ["Michael L. Platt", "Alex Lee"])
+            self.assertEqual(retained.journal, "Journal")
+            self.assertEqual(retained.as_json()["url"], "https://doi.org/10.1000/social")
+            session.get.side_effect = [Mock(text=first), Mock(text="<form>CAPTCHA</form>")]
+            cached, status = updater.google_scholar_profile(session)
+            self.assertEqual(status, "cached")
+            self.assertEqual([r.title for r in cached], ["Social choice", "Unrelated article"])
+            with patch.object(updater, "GOOGLE_SCHOLAR_PROFILE_URL", "https://scholar.google.com/citations?user=other"):
+                session.get.side_effect = [Mock(text=last)]
+                self.assertEqual(updater.google_scholar_profile(session), ([], "unavailable"))
 
     def test_credit_survives_a_better_display_byline(self):
         markup = "<p>select</p><p>A. Lee, M. Platt. A social behaviour study. Nature. 2025. doi: 10.1000/example.</p>"

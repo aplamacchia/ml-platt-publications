@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Build publications.json for the Platt Labs Squarespace gallery.
-Sources: MyNCBI public bibliography, ORCID, PubMed E-utilities, Crossref, and manual/Google Scholar seed files.
-Google Scholar is not scraped automatically because GitHub Actions routinely hits CAPTCHA/anti-bot pages.
+Sources: MyNCBI, ORCID, PubMed, Crossref, the public Google Scholar profile, and curated records.
 """
 from __future__ import annotations
 
@@ -18,6 +17,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlsplit
 from typing import Any, Collection, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import requests
@@ -52,6 +53,7 @@ SOURCE_PRIORITY = {
     "crossref_group": 84,
     "manual": 82,
     "google_scholar_seed": 80,
+    "google_scholar": 50,
     "crossref_name": 55,
 }
 TARGET_GROUPS = ("Cayo Biobank Research Unit", "Cayo Biobank")
@@ -138,12 +140,22 @@ class Pub:
             return "pmid:" + self.pmid
         if self.pii:
             return "pii:" + pii_key(self.pii)
+        if self.sources == {"google_scholar"}:
+            return "scholar:" + self.url
         return "title:" + norm_title(self.title)
 
     def merge(self, other: "Pub") -> "Pub":
         # A better display byline can omit a group or a separately indexed collaborator.
         self.target_credit = has_target_evidence(self) or has_target_evidence(other)
         self.sources |= other.sources
+        if other.sources == {"google_scholar"}:
+            # Profile rows often abbreviate the byline and append volume/pages to the venue.
+            self.authors = self.authors or other.authors
+            self.journal = self.journal or other.journal
+            self.year = self.year or other.year
+            if not (self.url or self.doi or self.pmid):
+                self.url = other.url
+            return self
         self.source_priority = max(self.source_priority, other.source_priority)
         self.score = max(self.score, other.score)
         for attr in ["title", "journal", "publisher", "published_date", "doi", "pmid", "pmcid", "url", "type", "abstract", "thumbnail_url", "raw_citation", "pii", "collaborator"]:
@@ -1113,6 +1125,84 @@ def crossref_date(item: Dict[str, Any]) -> Tuple[Optional[int], str]:
             return y, date_string(y, p[1] if len(p) > 1 else "", p[2] if len(p) > 2 else "")
     return None, ""
 
+def scholar_profile_rows(s: requests.Session, user: str) -> Dict[str, dict]:
+    profile = urlsplit(GOOGLE_SCHOLAR_PROFILE_URL)
+    endpoint = profile._replace(query="", fragment="").geturl()
+    params = dict(parse_qsl(profile.query))
+    params.update(hl="en", pagesize=100)
+    records = {}
+    start = 0
+    while True:
+        response = s.get(endpoint, timeout=REQUEST_TIMEOUT, params={**params, "cstart": start})
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        rows = soup.select("#gsc_a_b tr.gsc_a_tr")
+        if not rows:
+            if start and soup.select_one("#gsc_a_b .gsc_a_e"):
+                return records
+            raise ValueError("Scholar did not return the profile's publication list")
+        previous_count = len(records)
+        for row in rows:
+            link = row.select_one("a.gsc_a_at")
+            if not link:
+                raise ValueError("Scholar returned a publication without a title link")
+            href = link.get("data-href") or link.get("href", "")
+            key = parse_qs(urlsplit(href).query).get("citation_for_view", [""])[0]
+            title = clean(link.get_text(" ", strip=True))
+            if not key.startswith(user + ":") or not title:
+                raise ValueError("Scholar returned an unrecognized profile citation")
+            details = row.select(".gsc_a_t .gs_gray")
+            year = row.select_one(".gsc_a_y")
+            records[key] = {
+                "title": title,
+                "byline": details[0].get_text(" ", strip=True) if details else "",
+                "venue": details[1].get_text(" ", strip=True) if len(details) > 1 else "",
+                "year": to_int(year.get_text(strip=True)) if year else None,
+            }
+        if len(records) == previous_count:
+            raise ValueError("Scholar repeated a result page")
+        more = soup.select_one("#gsc_bpf_more")
+        if (more and more.has_attr("disabled")) or (more is None and len(rows) < 100):
+            return records
+        start += len(rows)
+        time.sleep(2)
+
+def google_scholar_profile(s: requests.Session) -> Tuple[List[Pub], str]:
+    cache_path = OUTPUT_FILE.with_name("google_scholar_snapshot.json")
+    user = parse_qs(urlsplit(GOOGLE_SCHOLAR_PROFILE_URL).query).get("user", [""])[0]
+    if not user:
+        warn("Google Scholar profile URL has no user ID")
+        return [], "unavailable"
+    try:
+        rows = scholar_profile_rows(s, user)
+    except (requests.RequestException, ValueError) as exc:
+        warn(f"Google Scholar profile unavailable: {exc}")
+        if not cache_path.exists():
+            return [], "unavailable"
+        snapshot = json.loads(cache_path.read_text(encoding="utf-8"))
+        if snapshot["user"] != user:
+            return [], "unavailable"
+        rows, status = snapshot["records"], "cached"
+    else:
+        with NamedTemporaryFile(mode="w", dir=cache_path.parent, encoding="utf-8", delete=False) as tmp:
+            json.dump({"user": user, "records": rows}, tmp, ensure_ascii=False, indent=2, sort_keys=True)
+            tmp.write("\n")
+        Path(tmp.name).replace(cache_path)
+        status = "live"
+
+    pubs = []
+    for key, row in rows.items():
+        byline = clean(row["byline"])
+        names = [name.strip() for name in byline.split(",")]
+        truncated = "..." in byline or bool(re.search(r"\bet al\.?$", byline, re.I))
+        query = urlencode({"view_op": "view_citation", "user": user, "citation_for_view": key})
+        pubs.append(Pub(title=row["title"], authors=[] if truncated else names, year=row["year"],
+                        journal=row["venue"], url=f"https://scholar.google.com/citations?{query}",
+                        sources={"google_scholar"}, source_priority=SOURCE_PRIORITY["google_scholar"],
+                        score=SOURCE_PRIORITY["google_scholar"], target_credit=has_target_byline(names)))
+    log(f"  Google Scholar: {len(pubs)} profile records ({status})")
+    return pubs, status
+
 def google_scholar_seed() -> List[Pub]:
     dois = read_doi_file(CONFIG_DIR / "google_scholar_dois.txt")
     pubs = [Pub(doi=d, url=f"https://doi.org/{d}", sources={"google_scholar_seed"}, source_priority=SOURCE_PRIORITY["google_scholar_seed"], score=SOURCE_PRIORITY["google_scholar_seed"]) for d in dois]
@@ -1185,9 +1275,20 @@ def merge_all(pubs: Sequence[Pub]) -> Dict[str, Pub]:
 
     # Pass 2: merge exact title duplicates that came in under different IDs.
     by_title: Dict[str, str] = {}
+    short_titles: Dict[Tuple[str, int], Optional[str]] = {}
     for key, pub in list(merged.items()):
         tk = norm_title(pub.title)
         if len(tk) < 20:
+            if tk and pub.year:
+                short_key = (tk, pub.year)
+                prior = short_titles.get(short_key)
+                if prior and pub.sources == {"google_scholar"}:
+                    merged[prior].merge(pub)
+                    del merged[key]
+                elif short_key not in short_titles:
+                    short_titles[short_key] = key
+                else:
+                    short_titles[short_key] = None
             continue
         if tk in by_title and by_title[tk] in merged:
             merged[by_title[tk]].merge(pub)
@@ -1291,6 +1392,8 @@ def main() -> int:
         log("Skipping Crossref DOI enrichment by configuration.")
 
     all_pubs.extend(fetch_crossref_names(s))
+    scholar, scholar_status = google_scholar_profile(s)
+    all_pubs.extend(scholar)
 
     all_pubs = [normalize_pub(pub) for pub in all_pubs]
     merged = merge_all(all_pubs)
@@ -1302,6 +1405,7 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "target_author": TARGET_AUTHOR,
         "target_orcid": TARGET_ORCID,
+        "google_scholar_profile": {"status": scholar_status, "records": len(scholar)},
         "source_urls": {"orcid": f"https://orcid.org/{TARGET_ORCID}", "myncbi": MYNCBI_PUBLIC_URL, "google_scholar": GOOGLE_SCHOLAR_PROFILE_URL},
         "counts": {"candidates": len(all_pubs), "merged": len(merged), "published": len(out)},
         "source_counts": source_counts(pubs),

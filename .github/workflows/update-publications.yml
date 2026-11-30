@@ -63,13 +63,16 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          if git diff --quiet -- publications.json publication_update_report.json; then
+          git add -- publications.json publication_update_report.json
+          if test -f google_scholar_snapshot.json; then
+            git add -- google_scholar_snapshot.json
+          fi
+          if git diff --cached --quiet; then
             echo "No publication changes to commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add publications.json publication_update_report.json
           git commit -m "Update publications"
           git push

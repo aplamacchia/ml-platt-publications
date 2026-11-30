@@ -16,11 +16,13 @@ The updater combines:
 
 4. Crossref DOI enrichment and an author search for Cayo Biobank. The group search runs on every update, including when the broad Crossref personal-name fallback is disabled.
 
-5. Optional Google Scholar/manual reconciliation files:
+5. The configured Google Scholar profile. Each scheduled run reads the public publication list page by page and merges it with the other sources. A Scholar-only publication needs a visible Platt or Cayo Biobank author credit. When Scholar shortens a byline, the visible names can establish credit and another source can supply the complete author list.
+
+6. Optional reconciliation files:
    - `config/google_scholar_dois.txt`
    - `config/manual_publications.json`
 
-Google Scholar is not scraped automatically because it has no stable official public API for this use case and automated requests often hit CAPTCHA/anti-bot responses. Use the seed files when Scholar reveals a missing item.
+The workflow saves a complete profile pull in `google_scholar_snapshot.json`. If Scholar rate-limits a request, presents a CAPTCHA, or interrupts pagination, the updater uses the last complete snapshot for that profile. The report records `live`, `cached`, or `unavailable`. Other sources and manually supplied DOIs continue to run.
 
 ## Group and collaborator credit
 
