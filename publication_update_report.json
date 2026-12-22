@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:51:42.538911+00:00",
+  "generated_at": "2026-12-22T14:24:06.417170+00:00",
   "target_author": "Michael L. Platt",
   "target_orcid": "0000-0003-3912-8821",
   "google_scholar_profile": {
@@ -7,7 +7,7 @@
     "records": 0
   },
   "crossref_cayo_biobank": {
-    "status": "live"
+    "status": "cached"
   },
   "source_urls": {
     "orcid": "https://orcid.org/0000-0003-3912-8821",
@@ -15,12 +15,12 @@
     "google_scholar": "https://scholar.google.com/citations?user=U9Hu2rcAAAAJ&hl=en"
   },
   "counts": {
-    "candidates": 928,
+    "candidates": 900,
     "merged": 290,
     "published": 251
   },
   "source_counts": {
-    "crossref_doi": 49,
+    "crossref_doi": 10,
     "google_scholar_seed": 1,
     "manual": 1,
     "myncbi": 220,

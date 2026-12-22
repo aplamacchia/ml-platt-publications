@@ -28,15 +28,10 @@
   },
   {
     "title": "Birds of a Feather: Intrinsic neural alignment and personality jointly forecast the emergence of human friendship",
-    "authors": [
-      "Xiaowei Jiang",
-      "Chen Yanan",
-      "Feng Du",
-      "Michael L. Platt"
-    ],
-    "authors_display": "Xiaowei Jiang, Chen Yanan, Feng Du, Michael L. Platt",
+    "authors": [],
+    "authors_display": "",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-01-01",
     "doi": "10.31234/osf.io/eancd_v1",
@@ -46,21 +41,16 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 374
+    "score": 88
   },
   {
     "title": "Buying into Social Trading: The Effects of Social Contagion on Financial Decision-Making",
-    "authors": [
-      "Jin Ho Yun",
-      "Annamarie Huttunen",
-      "Michael L. Platt"
-    ],
-    "authors_display": "Jin Ho Yun, Annamarie Huttunen, Michael L. Platt",
+    "authors": [],
+    "authors_display": "",
     "journal": "SSRN",
-    "publisher": "Elsevier BV",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-01-01",
     "doi": "10.2139/ssrn.7139633",
@@ -70,25 +60,16 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 366
+    "score": 88
   },
   {
     "title": "Prefrontal Cortical Synchronization Underlies Tactile Emotional State Transmission via Perceived Arousal",
-    "authors": [
-      "Xiaowei Jiang",
-      "Jinxin He",
-      "Chen Yanan",
-      "Jiayun Wang",
-      "Michael L. Platt",
-      "Minghui Wang",
-      "Feng Du"
-    ],
-    "authors_display": "Xiaowei Jiang, Jinxin He, Chen Yanan, Jiayun Wang, Michael L. Platt, Minghui Wang, Feng Du",
+    "authors": [],
+    "authors_display": "",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-01-22",
     "doi": "10.31234/osf.io/sydh2_v3",
@@ -98,27 +79,26 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 374
+    "score": 88
   },
   {
     "title": "Mid-superior temporal sulcus encodes spatial context and behavioral state in freely moving macaques",
     "authors": [
       "Felipe Parodi",
-      "Alessandro P. Lamacchia",
+      "Alessandro P Lamacchia",
       "Yufan Ye",
       "Pooya Laamerad",
       "Yiting Chen",
-      "Kristin L. Gardiner",
+      "Kristin L Gardiner",
       "Sebastien Tremblay",
-      "Konrad P. Kording",
+      "Konrad P Kording",
       "Michael L. Platt"
     ],
-    "authors_display": "Felipe Parodi, Alessandro P. Lamacchia, Yufan Ye, Pooya Laamerad, Yiting Chen, Kristin L. Gardiner, Sebastien Tremblay, Konrad P. Kording, Michael L. Platt",
+    "authors_display": "Felipe Parodi, Alessandro P Lamacchia, Yufan Ye, Pooya Laamerad, Yiting Chen, Kristin L Gardiner, Sebastien Tremblay, Konrad P Kording, Michael L. Platt",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-04-01",
     "doi": "10.64898/2026.04.16.719074",
@@ -128,13 +108,12 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "google_scholar_seed",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 248
+    "score": 159
   },
   {
     "title": "Primate neuroethology: a new synthesis",
@@ -197,18 +176,10 @@
   },
   {
     "title": "Interpretable Modeling Reveals Population-Level Representation Differences in P300 Brain Computer Interfaces Across Neurodivergent and Neurotypical Cohorts",
-    "authors": [
-      "Xiaowei Jiang",
-      "Sudong Shang",
-      "Adrian Wilkinson",
-      "Michael L. Platt",
-      "Da Xiao",
-      "Beining Cao",
-      "Thomas Do"
-    ],
-    "authors_display": "Xiaowei Jiang, Sudong Shang, Adrian Wilkinson, Michael L. Platt, Da Xiao, Beining Cao, Thomas Do",
+    "authors": [],
+    "authors_display": "",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-04-27",
     "doi": "10.31234/osf.io/7dakh_v2",
@@ -218,10 +189,9 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 358
+    "score": 88
   },
   {
     "title": "Early-life adversity shapes the relationship between growth and reproduction in free-ranging female rhesus macaques",
@@ -263,16 +233,16 @@
   {
     "title": "Bite force-gape curves and passive tension costs in Macaca mulatta",
     "authors": [
-      "Stephanie L. Canington",
+      "Stephanie L Canington",
       "Carla Escabi",
       "Michael L. Platt",
-      "Timothy A. Machado",
+      "Timothy A Machado",
       "Jose Iriarte-Diaz",
-      "Myra F. Laird"
+      "Myra F Laird"
     ],
-    "authors_display": "Stephanie L. Canington, Carla Escabi, Michael L. Platt, Timothy A. Machado, Jose Iriarte-Diaz, Myra F. Laird",
+    "authors_display": "Stephanie L Canington, Carla Escabi, Michael L. Platt, Timothy A Machado, Jose Iriarte-Diaz, Myra F Laird",
     "journal": "The Journal of experimental biology",
-    "publisher": "The Company of Biologists",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-05-01",
     "doi": "10.1242/jeb.251950",
@@ -282,11 +252,10 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid",
       "pubmed"
     ],
-    "score": 358
+    "score": 119
   },
   {
     "title": "Age and early life adversity shape heterogeneity of the epigenome across tissues in macaques",
@@ -351,15 +320,10 @@
   },
   {
     "title": "Attenuation of value-to-evidence translation drives biased decision making in anxiety and depression",
-    "authors": [
-      "Mrugsen Nagsen Gopnarayan",
-      "Feng Sheng",
-      "Michael Louis Platt",
-      "Arjun Ramakrishnan"
-    ],
-    "authors_display": "Mrugsen Nagsen Gopnarayan, Feng Sheng, Michael Louis Platt, Arjun Ramakrishnan",
+    "authors": [],
+    "authors_display": "",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-06-11",
     "doi": "10.64898/2026.06.09.731091",
@@ -369,22 +333,16 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 358
+    "score": 88
   },
   {
     "title": "Trait anxiety drives premature disengagement despite intact opportunity-cost sensitivity",
-    "authors": [
-      "Peeusa Mitra",
-      "Garima Chauhan",
-      "Michael L. Platt",
-      "Arjun Ramakrishnan"
-    ],
-    "authors_display": "Peeusa Mitra, Garima Chauhan, Michael L. Platt, Arjun Ramakrishnan",
+    "authors": [],
+    "authors_display": "",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-06-24",
     "doi": "10.64898/2026.06.19.733431",
@@ -394,10 +352,9 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 366
+    "score": 88
   },
   {
     "title": "Variation in trabecular bone microarchitecture across rhesus macaque (Macaca mulatta) load-bearing joints",
@@ -470,18 +427,18 @@
   {
     "title": "Evolutionary Signal and Development of the Foramen Dorsum Sellae (Nov.) Across Primates",
     "authors": [
-      "Stephanie L. Canington",
-      "Zana R. Sims",
-      "Alexandria L. Sambrano",
-      "Christian A. Mastroianni",
+      "Stephanie L Canington",
+      "Zana R Sims",
+      "Alexandria L Sambrano",
+      "Christian A Mastroianni",
       "Michael L. Platt",
-      "Timothy D. Smith",
-      "Valerie B. DeLeon",
-      "Myra F. Laird"
+      "Timothy D Smith",
+      "Valerie B DeLeon",
+      "Myra F Laird"
     ],
-    "authors_display": "Stephanie L. Canington, Zana R. Sims, Alexandria L. Sambrano, Christian A. Mastroianni, Michael L. Platt, Timothy D. Smith, Valerie B. DeLeon, Myra F. Laird",
+    "authors_display": "Stephanie L Canington, Zana R Sims, Alexandria L Sambrano, Christian A Mastroianni, Michael L. Platt, Timothy D Smith, Valerie B DeLeon, Myra F Laird",
     "journal": "Journal of Morphology",
-    "publisher": "Wiley",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-09-01",
     "doi": "10.1002/jmor.70164",
@@ -491,27 +448,17 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid",
       "pubmed"
     ],
-    "score": 358
+    "score": 119
   },
   {
     "title": "In-Person Contemplative Dyad Meditation to Increase Mindfulness, Connection, and Well-Being in Young Adults: A Small Randomized Controlled Trial",
-    "authors": [
-      "Vera U. Ludwig",
-      "Jenny Wey",
-      "Mahir Sudad",
-      "Boris Bornemann",
-      "Elaina Lin",
-      "Scott Rennie",
-      "Mironel de Wilde",
-      "Michael L. Platt"
-    ],
-    "authors_display": "Vera U. Ludwig, Jenny Wey, Mahir Sudad, Boris Bornemann, Elaina Lin, Scott Rennie, Mironel de Wilde, Michael L. Platt",
+    "authors": [],
+    "authors_display": "",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2026,
     "published_date": "2026-09-25",
     "doi": "10.31234/osf.io/fk9qd_v1",
@@ -521,10 +468,9 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "orcid"
     ],
-    "score": 342
+    "score": 88
   },
   {
     "title": "Single-cell, multi-region profiling of the macaque brain across the lifespan",
@@ -873,7 +819,7 @@
   {
     "title": "Synchronous Smiles and Hearts: Dyadic Meditations Enhance Closeness and Prosocial Behavior in Virtual and In-Person Settings",
     "authors": [
-      "Vera.U. Ludwig",
+      "Vera U Ludwig",
       "Lana Prieur",
       "Scott M. Rennie",
       "Andrew Beswerchij",
@@ -883,9 +829,9 @@
       "Katelyn Candido",
       "Michael L. Platt"
     ],
-    "authors_display": "Vera.U. Ludwig, Lana Prieur, Scott M. Rennie, Andrew Beswerchij, Devora Weintraub, Blaire Berry, Jenny Wey, Katelyn Candido, Michael L. Platt",
+    "authors_display": "Vera U Ludwig, Lana Prieur, Scott M. Rennie, Andrew Beswerchij, Devora Weintraub, Blaire Berry, Jenny Wey, Katelyn Candido, Michael L. Platt",
     "journal": "Mindfulness (N Y)",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-06-01",
     "doi": "10.1007/s12671-025-02588-7",
@@ -895,13 +841,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 358
+    "score": 128
   },
   {
     "title": "Why Brands Come to Mind: A Neural and Behavioral Account of Market Success",
@@ -928,23 +873,23 @@
   {
     "title": "Best practices for genotype imputation from low-coverage sequencing data in natural populations",
     "authors": [
-      "Marina M. Watowich",
-      "Kenneth L. Chiou",
+      "Marina M Watowich",
+      "Kenneth L Chiou",
       "Brian Graves",
-      "Michael J. Montague",
-      "Lauren J. N. Brent",
-      "James P. Higham",
-      "Julie E. Horvath",
+      "Michael J Montague",
+      "Lauren J N Brent",
+      "James P Higham",
+      "Julie E Horvath",
       "Amy Lu",
-      "Melween I. Martinez",
+      "Melween I Martinez",
       "Michael L. Platt",
-      "India A. Schneider-Crease",
-      "Amanda J. Lea",
+      "India A Schneider-Crease",
+      "Amanda J Lea",
       "Noah Snyder-Mackler"
     ],
-    "authors_display": "Marina M. Watowich, Kenneth L. Chiou, Brian Graves, Michael J. Montague, Lauren J. N. Brent, James P. Higham, Julie E. Horvath, Amy Lu, Melween I. Martinez, Michael L. Platt, India A. Schneider-Crease, Amanda J. Lea, Noah Snyder-Mackler",
+    "authors_display": "Marina M Watowich, Kenneth L Chiou, Brian Graves, Michael J Montague, Lauren J N Brent, James P Higham, Julie E Horvath, Amy Lu, Melween I Martinez, Michael L. Platt, India A Schneider-Crease, Amanda J Lea, Noah Snyder-Mackler",
     "journal": "Molecular Ecology Resources",
-    "publisher": "Wiley",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-07-01",
     "doi": "10.1111/1755-0998.13854",
@@ -954,13 +899,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 350
+    "score": 112
   },
   {
     "title": "Genetic Architecture of Immune Cell DNA Methylation in the Rhesus Macaque",
@@ -1016,7 +960,7 @@
     ],
     "authors_display": "Felipe Parodi, Jordan K. Matelsky, Alessandro P. Lamacchia, Melanie Segado, Yaoguang Jiang, Alejandra Regla-Vargas, Liala Sofi, Clare Kimock, Bridget M. Waller, Michael L. Platt, Konrad P. Kording",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-08-01",
     "doi": "10.1101/2025.08.12.669927",
@@ -1026,10 +970,9 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi"
     ],
-    "score": 216
+    "score": 120
   },
   {
     "title": "Leveraging AI to Evaluate Commercial Success: Application to TV vs",
@@ -1058,16 +1001,16 @@
   {
     "title": "Resilience of primal world beliefs to the initial shock of the COVID-19 pandemic",
     "authors": [
-      "Vera U. Ludwig",
-      "Damien L. Crone",
-      "Jeremy D. W. Clifton",
-      "Reb W. Rebele",
-      "Jordyn A. Schor",
+      "Vera U Ludwig",
+      "Damien L Crone",
+      "Jeremy D W Clifton",
+      "Reb W Rebele",
+      "Jordyn A Schor",
       "Michael L. Platt"
     ],
-    "authors_display": "Vera U. Ludwig, Damien L. Crone, Jeremy D. W. Clifton, Reb W. Rebele, Jordyn A. Schor, Michael L. Platt",
+    "authors_display": "Vera U Ludwig, Damien L Crone, Jeremy D W Clifton, Reb W Rebele, Jordyn A Schor, Michael L. Platt",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-10-01",
     "doi": "10.31234/osf.io/kfgd9_v2",
@@ -1077,13 +1020,12 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 342
+    "score": 112
   },
   {
     "title": "Prefrontal Cortical Synchronization Underlies Emotional State Transmission via Perceived Arousal",
@@ -1098,7 +1040,7 @@
     ],
     "authors_display": "Xiaowei Jiang, hejinxin, Chen Yanan, Jiayun Wang, Michael L. Platt, Minghui Wang, Feng Du",
     "journal": "PsyArXiv",
-    "publisher": "Society for the Improvement of Psychological Science",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-10-01",
     "doi": "10.31234/osf.io/sydh2_v2",
@@ -1108,11 +1050,10 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "orcid"
     ],
-    "score": 374
+    "score": 120
   },
   {
     "title": "The influence of captivity on cardiac structure and function across age, in rhesus macaques",
@@ -1151,18 +1092,18 @@
   {
     "title": "Science must break its silence to rebuild public trust",
     "authors": [
-      "Cory T. Miller",
-      "Michele A. Basso",
-      "Aaron P. Batista",
-      "Katalin M. Gothard",
-      "Karen J. Parker",
-      "Doris Y. Tsao",
-      "Ziv M. Williams",
+      "Cory T Miller",
+      "Michele A Basso",
+      "Aaron P Batista",
+      "Katalin M Gothard",
+      "Karen J Parker",
+      "Doris Y Tsao",
+      "Ziv M Williams",
       "Michael L. Platt"
     ],
-    "authors_display": "Cory T. Miller, Michele A. Basso, Aaron P. Batista, Katalin M. Gothard, Karen J. Parker, Doris Y. Tsao, Ziv M. Williams, Michael L. Platt",
+    "authors_display": "Cory T Miller, Michele A Basso, Aaron P Batista, Katalin M Gothard, Karen J Parker, Doris Y Tsao, Ziv M Williams, Michael L. Platt",
     "journal": "Nature Neuroscience",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2025,
     "published_date": "2025-11-01",
     "doi": "10.1038/s41593-025-02092-0",
@@ -1172,13 +1113,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 350
+    "score": 128
   },
   {
     "title": "Neuroscience Needs Behavioral \"Wind Tunnels\" for Real-Life Translation",
@@ -1292,17 +1232,17 @@
     "title": "Taking identity-by-descent analysis into the wild: Estimating realized relatedness in free-ranging macaques",
     "authors": [
       "Annika Freudiger",
-      "Vladimir M. Jovanovic",
+      "Vladimir M Jovanovic",
       "Yilei Huang",
       "Noah Snyder-Mackler",
-      "Donald F. Conrad",
+      "Donald F Conrad",
       "Brian Miller",
-      "Michael J. Montague",
+      "Michael J Montague",
       "Hendrikje Westphal",
-      "Peter F. Stadler",
+      "Peter F Stadler",
       "Stefanie Bley",
-      "Julie E. Horvath",
-      "Lauren J. N. Brent",
+      "Julie E Horvath",
+      "Lauren J N Brent",
       "Michael L. Platt",
       "Angelina Ruiz-Lambides",
       "Jenny Tung",
@@ -1310,9 +1250,9 @@
       "Harald Ringbauer",
       "Anja Widdig"
     ],
-    "authors_display": "Annika Freudiger, Vladimir M. Jovanovic, Yilei Huang, Noah Snyder-Mackler, Donald F. Conrad, Brian Miller, Michael J. Montague, Hendrikje Westphal, Peter F. Stadler, Stefanie Bley, Julie E. Horvath, Lauren J. N. Brent, Michael L. Platt, Angelina Ruiz-Lambides, Jenny Tung, Katja Nowick, Harald Ringbauer, Anja Widdig",
+    "authors_display": "Annika Freudiger, Vladimir M Jovanovic, Yilei Huang, Noah Snyder-Mackler, Donald F Conrad, Brian Miller, Michael J Montague, Hendrikje Westphal, Peter F Stadler, Stefanie Bley, Julie E Horvath, Lauren J N Brent, Michael L. Platt, Angelina Ruiz-Lambides, Jenny Tung, Katja Nowick, Harald Ringbauer, Anja Widdig",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-01-01",
     "doi": "10.1101/2024.01.09.574911",
@@ -1322,27 +1262,26 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 200
+    "score": 120
   },
   {
     "title": "Attention deficits linked with proclivity to explore while foraging",
     "authors": [
-      "David L. Barack",
-      "Vera U. Ludwig",
+      "David L Barack",
+      "Vera U Ludwig",
       "Felipe Parodi",
       "Nuwar Ahmed",
-      "Elizabeth M. Brannon",
+      "Elizabeth M Brannon",
       "Arjun Ramakrishnan",
       "Michael L. Platt"
     ],
-    "authors_display": "David L. Barack, Vera U. Ludwig, Felipe Parodi, Nuwar Ahmed, Elizabeth M. Brannon, Arjun Ramakrishnan, Michael L. Platt",
+    "authors_display": "David L Barack, Vera U Ludwig, Felipe Parodi, Nuwar Ahmed, Elizabeth M Brannon, Arjun Ramakrishnan, Michael L. Platt",
     "journal": "Proceedings of the Royal Society B: Biological Sciences",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-02-01",
     "doi": "10.1098/rspb.2022.2584",
@@ -1352,13 +1291,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 374
+    "score": 128
   },
   {
     "title": "Magnitude shifts spatial attention from left to right in rhesus monkeys as in the human mental number line",
@@ -1406,7 +1344,7 @@
     ],
     "authors_display": "Testard C, Shergold C, Acevedo-Ithier A, Hart J, Bernau A, Josue E. Negron-Del Valle, Phillips D, Watowich MM, Sanguinetti-Scheck JI, Montague MJ, Snyder-Mackler N, Higham JP, Michael L. Platt, Brent L",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-02-01",
     "doi": "10.1101/2023.07.17.549328",
@@ -1416,12 +1354,11 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 216
+    "score": 128
   },
   {
     "title": "The Brain Economy: Advancing Brain Science to Better Understand the Modern Economy",
@@ -1474,19 +1411,19 @@
   {
     "title": "Social ageing can protect against infectious disease in a group-living primate",
     "authors": [
-      "Erin R. Siracusa",
-      "Melissa A. Pavez-Fox",
-      "Josué E. Negron-Del Valle",
+      "Erin R Siracusa",
+      "Melissa A Pavez-Fox",
+      "Josué E Negron-Del Valle",
       "Daniel Phillips",
       "Michael L. Platt",
       "Noah Snyder-Mackler",
-      "James P. Higham",
-      "Lauren J. N. Brent",
-      "Matthew J. Silk"
+      "James P Higham",
+      "Lauren J N Brent",
+      "Matthew J Silk"
     ],
-    "authors_display": "Erin R. Siracusa, Melissa A. Pavez-Fox, Josué E. Negron-Del Valle, Daniel Phillips, Michael L. Platt, Noah Snyder-Mackler, James P. Higham, Lauren J. N. Brent, Matthew J. Silk",
+    "authors_display": "Erin R Siracusa, Melissa A Pavez-Fox, Josué E Negron-Del Valle, Daniel Phillips, Michael L. Platt, Noah Snyder-Mackler, James P Higham, Lauren J N Brent, Matthew J Silk",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-03-01",
     "doi": "10.1101/2024.03.09.584237",
@@ -1496,13 +1433,12 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 358
+    "score": 128
   },
   {
     "title": "Immune cell composition varies by age, sex and exposure to social adversity in free-ranging Rhesus Macaques",
@@ -1553,15 +1489,15 @@
       "Camille Testard",
       "Sébastien Tremblay",
       "Felipe Parodi",
-      "Ron W. DiTullio",
+      "Ron W DiTullio",
       "Arianna Acevedo-Ithier",
-      "Kristin L. Gardiner",
+      "Kristin L Gardiner",
       "Konrad Kording",
       "Michael L. Platt"
     ],
-    "authors_display": "Camille Testard, Sébastien Tremblay, Felipe Parodi, Ron W. DiTullio, Arianna Acevedo-Ithier, Kristin L. Gardiner, Konrad Kording, Michael L. Platt",
+    "authors_display": "Camille Testard, Sébastien Tremblay, Felipe Parodi, Ron W DiTullio, Arianna Acevedo-Ithier, Kristin L Gardiner, Konrad Kording, Michael L. Platt",
     "journal": "Nature",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-04-01",
     "doi": "10.1038/s41586-024-07178-6",
@@ -1571,13 +1507,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 366
+    "score": 167
   },
   {
     "title": "Interpersonal heart rate synchrony predicts effective information processing in a naturalistic group decision-making task",
@@ -1589,7 +1524,7 @@
     ],
     "authors_display": "K. M. Sharika, Swarag Thaikkandi, Nivedita, Michael L. Platt",
     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-    "publisher": "National Academy of Sciences",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-05-01",
     "doi": "10.1073/pnas.2313801121",
@@ -1599,13 +1534,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 366
+    "score": 128
   },
   {
     "title": "Trade-offs between sociality and gastrointestinal parasite infection in the context of a natural disaster",
@@ -1653,7 +1587,7 @@
     ],
     "authors_display": "Michael L. Platt, Peter Sterling",
     "journal": "Nature Mental Health",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-05-01",
     "doi": "10.1038/s44220-024-00241-1",
@@ -1663,11 +1597,10 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "orcid"
     ],
-    "score": 334
+    "score": 112
   },
   {
     "title": "A natural disaster exacerbates and redistributes disease risk across free-ranging macaques by altering social structure",
@@ -1778,7 +1711,7 @@
     "title": "Multi-organ imaging-derived polygenic indexes for brain and body health",
     "authors": [
       "Xiaochen Yang",
-      "Patrick F. Sullivan",
+      "Patrick F Sullivan",
       "Bingxuan Li",
       "Zirui Fan",
       "Dezheng Ding",
@@ -1787,16 +1720,16 @@
       "Peristera Paschou",
       "Jingxuan Bao",
       "Li Shen",
-      "Marylyn D. Ritchie",
+      "Marylyn D Ritchie",
       "Gideon Nave",
       "Michael L. Platt",
       "Tengfei Li",
       "Hongtu Zhu",
       "Bingxin Zhao"
     ],
-    "authors_display": "Xiaochen Yang, Patrick F. Sullivan, Bingxuan Li, Zirui Fan, Dezheng Ding, Juan Shu, Yuxin Guo, Peristera Paschou, Jingxuan Bao, Li Shen, Marylyn D. Ritchie, Gideon Nave, Michael L. Platt, Tengfei Li, Hongtu Zhu, Bingxin Zhao",
+    "authors_display": "Xiaochen Yang, Patrick F Sullivan, Bingxuan Li, Zirui Fan, Dezheng Ding, Juan Shu, Yuxin Guo, Peristera Paschou, Jingxuan Bao, Li Shen, Marylyn D Ritchie, Gideon Nave, Michael L. Platt, Tengfei Li, Hongtu Zhu, Bingxin Zhao",
     "journal": "medRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-06-01",
     "doi": "10.1101/2023.04.18.23288769",
@@ -1806,12 +1739,11 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 200
+    "score": 120
   },
   {
     "title": "Decomposing loss aversion from a single neural signal",
@@ -1931,7 +1863,7 @@
     ],
     "authors_display": "Yaoguang Jiang, Annamarie Huttunen, Naz Belkaya, Michael L. Platt",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2024,
     "published_date": "2024-09-01",
     "doi": "10.1101/2024.09.17.613526",
@@ -1941,12 +1873,11 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 216
+    "score": 127
   },
   {
     "title": "Electrical Brain Activity Forecasts Entrepreneur Pitch Success",
@@ -2132,7 +2063,7 @@
     ],
     "authors_display": "Yaoguang Jiang, Kelsey R McDonald, John M Pearson, Michael L. Platt",
     "journal": "Neuronal mechanisms of dynamic strategic competition",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2023,
     "published_date": "2023-03-01",
     "doi": "10.21203/rs.3.rs-2524549/v1",
@@ -2142,13 +2073,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 390
+    "score": 151
   },
   {
     "title": "Communication style drives emergent leadership attribution in virtual teams",
@@ -2330,7 +2260,7 @@
     ],
     "authors_display": "David L Barack, Felipe Parodi, Vera Ludwig, Michael L. Platt",
     "journal": "bioRxiv",
-    "publisher": "openRxiv",
+    "publisher": "",
     "year": 2023,
     "published_date": "2023-10-01",
     "doi": "10.1101/2023.10.14.562362",
@@ -2340,28 +2270,27 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 224
+    "score": 144
   },
   {
     "title": "Yearly variation coupled with social interactions shape the skin microbiome in free-ranging rhesus macaques",
     "authors": [
-      "Christina E. Roche",
-      "Michael J. Montague",
+      "Christina E Roche",
+      "Michael J Montague",
       "JiCi Wang",
-      "Allison N. Dickey",
+      "Allison N Dickey",
       "Angelina Ruiz-Lambides",
-      "Lauren J. N. Brent",
+      "Lauren J N Brent",
       "Michael L. Platt",
-      "Julie E. Horvath"
+      "Julie E Horvath"
     ],
-    "authors_display": "Christina E. Roche, Michael J. Montague, JiCi Wang, Allison N. Dickey, Angelina Ruiz-Lambides, Lauren J. N. Brent, Michael L. Platt, Julie E. Horvath",
+    "authors_display": "Christina E Roche, Michael J Montague, JiCi Wang, Allison N Dickey, Angelina Ruiz-Lambides, Lauren J N Brent, Michael L. Platt, Julie E Horvath",
     "journal": "Microbiology Spectrum",
-    "publisher": "American Society for Microbiology",
+    "publisher": "",
     "year": 2023,
     "published_date": "2023-10-01",
     "doi": "10.1128/spectrum.02974-23",
@@ -2371,52 +2300,51 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 382
+    "score": 135
   },
   {
     "title": "The biology of aging in a social world: Insights from free-ranging rhesus macaques",
     "authors": [
-      "Laura E. Newman",
+      "Laura E Newman",
       "Camille Testard",
-      "Alex R. DeCasien",
-      "Kenneth L. Chiou",
-      "Marina M. Watowich",
-      "Mareike C. Janiak",
-      "Melissa A. Pavez-Fox",
-      "Mitchell R. Sanchez Rosado",
-      "Eve B. Cooper",
-      "Christina E. Costa",
-      "Rachel M. Petersen",
-      "Michael J. Montague",
+      "Alex R DeCasien",
+      "Kenneth L Chiou",
+      "Marina M Watowich",
+      "Mareike C Janiak",
+      "Melissa A Pavez-Fox",
+      "Mitchell R Sanchez Rosado",
+      "Eve B Cooper",
+      "Christina E Costa",
+      "Rachel M Petersen",
+      "Cayo Biobank Research Unit",
+      "Michael J Montague",
       "Michael L. Platt",
-      "Lauren J.N. Brent",
+      "Lauren J N Brent",
       "Noah Snyder-Mackler",
-      "James P. Higham"
+      "James P Higham"
     ],
-    "authors_display": "Laura E. Newman, Camille Testard, Alex R. DeCasien, Kenneth L. Chiou, Marina M. Watowich, Mareike C. Janiak, Melissa A. Pavez-Fox, Mitchell R. Sanchez Rosado, Eve B. Cooper, Christina E. Costa, Rachel M. Petersen, Michael J. Montague, Michael L. Platt, Lauren J.N. Brent, Noah Snyder-Mackler, James P. Higham",
-    "journal": "Preprint",
-    "publisher": "openRxiv",
+    "authors_display": "Laura E Newman, Camille Testard, Alex R DeCasien, Kenneth L Chiou, Marina M Watowich, Mareike C Janiak, Melissa A Pavez-Fox, Mitchell R Sanchez Rosado, Eve B Cooper, Christina E Costa, Rachel M Petersen, Cayo Biobank Research Unit, Michael J Montague, Michael L. Platt, Lauren J N Brent, Noah Snyder-Mackler, James P Higham",
+    "journal": "Neuroscience and biobehavioral reviews",
+    "publisher": "",
     "year": 2023,
     "published_date": "2023-11-01",
     "doi": "10.1016/j.neubiorev.2023.105424",
     "pmid": "37827475",
     "pmcid": "PMC10872885",
     "url": "https://doi.org/10.1016/j.neubiorev.2023.105424",
-    "type": "preprint",
+    "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 216
+    "score": 144
   },
   {
     "title": "The impact of disclosing emotions on ratings of interpersonal closeness, warmth, competence, and leadership ability",
@@ -2524,11 +2452,11 @@
       "Rosa Rugani",
       "Michael L. Platt",
       "Zhaoying Chen",
-      "Elizabeth M. Brannon"
+      "Elizabeth M Brannon"
     ],
-    "authors_display": "Rosa Rugani, Michael L. Platt, Zhaoying Chen, Elizabeth M. Brannon",
+    "authors_display": "Rosa Rugani, Michael L. Platt, Zhaoying Chen, Elizabeth M Brannon",
     "journal": "Biology Letters",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2022,
     "published_date": "2022-02-01",
     "doi": "10.1098/rsbl.2021.0426",
@@ -2538,12 +2466,11 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "orcid",
       "pubmed"
     ],
-    "score": 350
+    "score": 120
   },
   {
     "title": "Social connections predict brain structure in a multidimensional free-ranging primate society",
@@ -2626,7 +2553,7 @@
     ],
     "authors_display": "Yaoguang Jiang, Feng Sheng, Naz Belkaya, Michael L. Platt",
     "journal": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2022,
     "published_date": "2022-08-01",
     "doi": "10.1098/rstb.2021.0133",
@@ -2636,13 +2563,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 390
+    "score": 151
   },
   {
     "title": "Variation and heritability of retinal cone ratios in a free-ranging population of rhesus macaques",
@@ -2769,17 +2695,17 @@
   {
     "title": "Within-individual changes reveal increasing social selectivity with age in rhesus macaques",
     "authors": [
-      "Erin R. Siracusa",
-      "Josué E. Negron-Del Valle",
+      "Erin R Siracusa",
+      "Josué E Negron-Del Valle",
       "Daniel Phillips",
       "Michael L. Platt",
-      "James P. Higham",
+      "James P Higham",
       "Noah Snyder-Mackler",
-      "Lauren J. N. Brent"
+      "Lauren J N Brent"
     ],
-    "authors_display": "Erin R. Siracusa, Josué E. Negron-Del Valle, Daniel Phillips, Michael L. Platt, James P. Higham, Noah Snyder-Mackler, Lauren J. N. Brent",
+    "authors_display": "Erin R Siracusa, Josué E Negron-Del Valle, Daniel Phillips, Michael L. Platt, James P Higham, Noah Snyder-Mackler, Lauren J N Brent",
     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-    "publisher": "National Academy of Sciences",
+    "publisher": "",
     "year": 2022,
     "published_date": "2022-12-01",
     "doi": "10.1073/pnas.2209180119",
@@ -2789,13 +2715,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 374
+    "score": 135
   },
   {
     "title": "Neuronal correlates of strategic cooperation in monkeys",
@@ -2806,7 +2731,7 @@
     ],
     "authors_display": "Wei Song Ong, Seth Madlon-Kay, Michael L. Platt",
     "journal": "Nature Neuroscience",
-    "publisher": "Springer Science and Business Media LLC",
+    "publisher": "",
     "year": 2021,
     "published_date": "2021-01-01",
     "doi": "10.1038/s41593-020-00746-9",
@@ -2816,13 +2741,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 374
+    "score": 183
   },
   {
     "title": "Age and sex-associated variation in the multi-site microbiome of an entire social group of free-ranging rhesus macaques",
@@ -2888,15 +2812,15 @@
   {
     "title": "Neurons in primate prefrontal cortex signal valuable social information during natural viewing",
     "authors": [
-      "Geoffrey K. Adams",
+      "Geoffrey K Adams",
       "Wei Song Ong",
-      "John M. Pearson",
-      "Karli K. Watson",
+      "John M Pearson",
+      "Karli K Watson",
       "Michael L. Platt"
     ],
-    "authors_display": "Geoffrey K. Adams, Wei Song Ong, John M. Pearson, Karli K. Watson, Michael L. Platt",
+    "authors_display": "Geoffrey K Adams, Wei Song Ong, John M Pearson, Karli K Watson, Michael L. Platt",
     "journal": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences",
-    "publisher": "The Royal Society",
+    "publisher": "",
     "year": 2021,
     "published_date": "2021-03-01",
     "doi": "10.1098/rstb.2019.0666",
@@ -2906,13 +2830,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 406
+    "score": 167
   },
   {
     "title": "Development of a Severity Score and Comparison With Validated Measures for Depression and Anxiety: Validation Study (Preprint)",
@@ -2923,7 +2846,7 @@
     ],
     "authors_display": "William Lynch, Michael L. Platt, Adam Pardes",
     "journal": "2021 May",
-    "publisher": "JMIR Publications Inc.",
+    "publisher": "",
     "year": 2021,
     "published_date": "2021-05-01",
     "doi": "10.2196/preprints.30313",
@@ -2933,11 +2856,10 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "orcid"
     ],
-    "score": 342
+    "score": 112
   },
   {
     "title": "From the field to the lab and back: neuroethology of primate social behavior",
@@ -3009,7 +2931,7 @@
     ],
     "authors_display": "William Lynch, Michael L. Platt, Adam Pardes",
     "journal": "JMIR Formative Research",
-    "publisher": "JMIR Publications Inc.",
+    "publisher": "",
     "year": 2021,
     "published_date": "2021-11-01",
     "doi": "10.2196/30313",
@@ -3019,13 +2941,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 342
+    "score": 112
   },
   {
     "title": "Sociality predicts individual variation in the immunity of free-ranging rhesus macaques",
@@ -3149,7 +3070,7 @@
     ],
     "authors_display": "Feng Sheng, Arjun Ramakrishnan, Darsol Seok, Wenjia Joyce Zhao, Samuel Thelaus, Puti Cen, Michael Louis Platt",
     "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-    "publisher": "National Academy of Sciences",
+    "publisher": "",
     "year": 2020,
     "published_date": "2020-05-01",
     "doi": "10.1073/pnas.1919670117",
@@ -3159,13 +3080,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 350
+    "score": 112
   },
   {
     "title": "Gaze-behaviors of runners in a natural, urban running environment",
@@ -3505,17 +3425,17 @@
   {
     "title": "Latent goal models for dynamic strategic interaction",
     "authors": [
-      "Shariq N. Iqbal",
+      "Shariq N Iqbal",
       "Lun Yin",
-      "Caroline B. Drucker",
+      "Caroline B Drucker",
       "Qian Kuang",
       "Jean-François Gariépy",
       "Michael L. Platt",
-      "John M. Pearson"
+      "John M Pearson"
     ],
-    "authors_display": "Shariq N. Iqbal, Lun Yin, Caroline B. Drucker, Qian Kuang, Jean-François Gariépy, Michael L. Platt, John M. Pearson",
+    "authors_display": "Shariq N Iqbal, Lun Yin, Caroline B Drucker, Qian Kuang, Jean-François Gariépy, Michael L. Platt, John M Pearson",
     "journal": "PLOS Computational Biology",
-    "publisher": "Public Library of Science (PLoS)",
+    "publisher": "",
     "year": 2019,
     "published_date": "2019-03-01",
     "doi": "10.1371/journal.pcbi.1006895",
@@ -3525,13 +3445,12 @@
     "type": "research-article",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "orcid",
       "pubmed"
     ],
-    "score": 334
+    "score": 143
   },
   {
     "title": "Deconstructing sociality: the types of social connections that predict longevity in a group-living primate",
@@ -4989,13 +4908,13 @@
     "authors": [
       "Cheng Xue",
       "Muthuswamy Raveendran",
-      "R. Alan Harris",
-      "Gloria L. Fawcett",
+      "R Alan Harris",
+      "Gloria L Fawcett",
       "Xiaoming Liu",
       "Simon White",
       "Mahmoud Dahdouli",
       "David Rio Deiros",
-      "Jennifer E. Below",
+      "Jennifer E Below",
       "William Salerno",
       "Laura Cox",
       "Guoping Fan",
@@ -5003,23 +4922,23 @@
       "Julie Horvath",
       "Zach Johnson",
       "Sree Kanthaswamy",
-      "H. Michael Kubisch",
+      "H Michael Kubisch",
       "Dahai Liu",
       "Michael L. Platt",
-      "David G. Smith",
+      "David G Smith",
       "Binghua Sun",
-      "Eric J. Vallender",
+      "Eric J Vallender",
       "Feng Wang",
-      "Roger W. Wiseman",
+      "Roger W Wiseman",
       "Rui Chen",
-      "Donna M. Muzny",
-      "Richard A. Gibbs",
+      "Donna M Muzny",
+      "Richard A Gibbs",
       "Fuli Yu",
       "Jeffrey Rogers"
     ],
-    "authors_display": "Cheng Xue, Muthuswamy Raveendran, R. Alan Harris, Gloria L. Fawcett, Xiaoming Liu, Simon White, Mahmoud Dahdouli, David Rio Deiros, Jennifer E. Below, William Salerno, Laura Cox, Guoping Fan, Betsy Ferguson, Julie Horvath, Zach Johnson, Sree Kanthaswamy, H. Michael Kubisch, Dahai Liu, Michael L. Platt, David G. Smith, Binghua Sun, Eric J. Vallender, Feng Wang, Roger W. Wiseman, Rui Chen, Donna M. Muzny, Richard A. Gibbs, Fuli Yu, Jeffrey Rogers",
+    "authors_display": "Cheng Xue, Muthuswamy Raveendran, R Alan Harris, Gloria L Fawcett, Xiaoming Liu, Simon White, Mahmoud Dahdouli, David Rio Deiros, Jennifer E Below, William Salerno, Laura Cox, Guoping Fan, Betsy Ferguson, Julie Horvath, Zach Johnson, Sree Kanthaswamy, H Michael Kubisch, Dahai Liu, Michael L. Platt, David G Smith, Binghua Sun, Eric J Vallender, Feng Wang, Roger W Wiseman, Rui Chen, Donna M Muzny, Richard A Gibbs, Fuli Yu, Jeffrey Rogers",
     "journal": "bioRxiv",
-    "publisher": "Cold Spring Harbor Laboratory",
+    "publisher": "",
     "year": 2016,
     "published_date": "2016-12-01",
     "doi": "10.1101/gr.204255.116",
@@ -5029,12 +4948,11 @@
     "type": "preprint",
     "thumbnail_url": "",
     "sources": [
-      "crossref_doi",
       "myncbi",
       "myncbi_pubmed",
       "pubmed"
     ],
-    "score": 208
+    "score": 120
   },
   {
     "title": "Animal cognition: monkeys pass the mirror test",
