@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:16:17.437361+00:00",
+  "generated_at": "2026-12-30T14:34:43.043925+00:00",
   "target_author": "Michael L. Platt",
   "target_orcid": "0000-0003-3912-8821",
   "google_scholar_profile": {
@@ -15,9 +15,9 @@
     "google_scholar": "https://scholar.google.com/citations?user=U9Hu2rcAAAAJ&hl=en"
   },
   "counts": {
-    "candidates": 928,
-    "merged": 290,
-    "published": 251
+    "candidates": 929,
+    "merged": 291,
+    "published": 252
   },
   "source_counts": {
     "crossref_doi": 49,
@@ -26,8 +26,8 @@
     "myncbi": 220,
     "myncbi_pubmed": 210,
     "orcid": 35,
-    "pubmed": 235,
-    "pubmed_collaborator": 3
+    "pubmed": 236,
+    "pubmed_collaborator": 4
   },
   "author_strategy": "single_best_source_list_with_fragment_pruning",
   "performance_strategy": {
